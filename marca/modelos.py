@@ -3,7 +3,7 @@ import random
 
 from PIL import Image, ImageDraw, ImageFilter, ImageOps
 
-from .estilo import ALTURA, CREME, ESCURO, L, MEL, VINHO, azulejo, forma, logo, panela, texto
+from .estilo import ALTURA, CREME, ESCURO, L, MEL, VINHO, azulejo, azulejo_suave, forma, logo, panela, texto
 
 
 def _foto(caminho, w, h, centro=(0.5, 0.5)):
@@ -154,7 +154,7 @@ def etiqueta(produto, campos, rodape, linhas=(), foto=None, centro=(0.5, 0.5), f
     """Etiqueta de balança colada no fundo vinho, com chamada em `linhas`, ou em cima de uma foto. APROVADO.
     Com foto, a etiqueta não pode tampar a parte mais bonita do prato: ajuste `y` e `alt_foto`."""
     h = ALTURA[formato]
-    a = Image.new("RGB", (L, h), VINHO)
+    a = azulejo(L, h)
     if foto:
         a.paste(_foto(foto, L, alt_foto or h, centro), (0, y_foto))
     topo = 78 if formato != "story" else 190
@@ -172,7 +172,7 @@ def etiqueta(produto, campos, rodape, linhas=(), foto=None, centro=(0.5, 0.5), f
 
 def prato_palavras(palavras, chamada="Prato cheio é aqui"):
     """Comida empilhada em palavras, da ponta (topo) à base. De 4 a 6 palavras. APROVADO."""
-    a = Image.new("RGB", (L, 1350), MEL)
+    a = azulejo_suave(L, 1350, "mel")
     giros, lados = (1, -2, 3, -3, 6, -7), (-14, 34, -24, 60, -70, 46)
     cores = (CREME, ESCURO, VINHO, ESCURO, VINHO, CREME)
     base = list(reversed(palavras))

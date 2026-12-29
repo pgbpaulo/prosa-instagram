@@ -20,7 +20,8 @@ corrija ou recuse, mesmo que o pedido seja dele: diga qual regra falhou e o que 
    Se tiver foto, a regra 1 continua valendo.
 
 ## O que nunca muda
-- Letra Anton, em maiúsculas. Cores: vinho, mel e creme. Fundo de azulejo. Logo do Prosa.
+- Letra Anton, em maiúsculas. Cores: vinho, mel e creme. Logo do Prosa.
+- Fundo sempre de azulejo, nunca liso. Se o texto for tudo na arte, use `azulejo_suave`.
 - Tudo isso está em `marca/estilo.py`. Outra cor só como exceção, e perguntando antes.
 
 ## Como criar: uma ideia por post

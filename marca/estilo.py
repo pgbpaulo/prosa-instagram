@@ -62,6 +62,12 @@ def azulejo(w, h, cor="vinho", lado=135):
     return Image.fromarray(buf[..., 2::-1].copy())
 
 
+def azulejo_suave(w, h, cor="mel", forca=0.45):
+    """Azulejo apagado, para arte em que o texto é tudo."""
+    liso = Image.new("RGB", (w, h), rgb(AZULEJOS[cor][0]))
+    return Image.blend(liso, azulejo(w, h, cor), forca)
+
+
 def texto(img, s, y, larg, cor, x=None, alt=None):
     """Escreve em maiúsculas ocupando até `larg` (e até `alt` de altura). x=None centraliza.
     `y` é o topo das letras sem contar acento. Devolve a base das letras."""
