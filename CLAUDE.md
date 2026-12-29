@@ -26,6 +26,9 @@ corrija ou recuse, mesmo que o pedido seja dele: diga qual regra falhou e o que 
   - `azulejo_suave`: cheio e apagado. Para quando o texto é tudo.
   - `azulejo_solto`: peças soltas em traço fino, com respiro. Para foto, desenho grande ou muito texto.
   - Não use o mesmo peso em três posts seguidos. No solto, informe em `livre` onde ficam texto e desenho.
+- Linha fresca (`azulejo_fresco`, ou `azulejo_solto` com `cor="verde", destaque=LIMAO, fresco=True`): verde, com folha,
+  gota e limão. Só em post de salada, fruta, suco ou calor, e no máximo um por semana, para o vinho seguir sendo a marca.
+- Letra à mão (`MAO`, em maiúsculas): só para anotação em cima de foto, como nome de prato com setinha. Nunca no título.
 - Tudo isso está em `marca/estilo.py`. Outra cor só como exceção, e perguntando antes.
 
 ## Como criar: uma ideia por post
@@ -34,6 +37,8 @@ O Paulo recusou arte com cara de IA e de panfleto (foto perfeita, chamada, telef
 - Procure o que só o Prosa tem: comida por quilo, balança, plaquinha escrita à mão, fartura do buffet.
 - Assine sempre com o nome ou a logo: a marca ainda não é conhecida a ponto de se esconder.
 - Ideias aprovadas: **etiqueta de balança** (`etiqueta`) e **prato de palavras** (`prato_palavras`).
+- Também aprovada: **buffet anotado**. Foto real do buffet, com seta de cobrinha saindo de cada prato até o nome dele.
+  Setas verdes e nomes brancos, sem borda; o que não é do buffet fica desfocado. Só escreva nome de prato confirmado.
 - Não faça piada com morango. Ideia descartada pelo Paulo.
 
 ## O que muda em cada post

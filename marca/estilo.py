@@ -8,6 +8,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 AQUI = Path(__file__).parent
 LETRA = str(AQUI / "fontes" / "Anton-Regular.ttf")
+MAO = str(AQUI / "fontes" / "CaveatBrush-Regular.ttf")  # só para anotação em cima de foto
 LOGO = AQUI / "logo.png"
 L = 1080
 ALTURA = {"story": 1920, "whatsapp": 1350}
@@ -22,6 +23,7 @@ VINHO, MEL, CREME, ESCURO = map(rgb, ("6E1230", "E3A33F", "FBF3E4", "3A0817"))
 AZULEJOS = {
     "vinho": ("6E1230", "7F1D3D", "5F0E28"),
     "mel": ("E3A33F", "EBB45C", "D8942F"),
+    "verde": ("2C7A3C", "3A914B", "226631"),  # só para salada e calor
     "azul": ("123A42", "184650", "0E3038"),  # em teste, só fim de ano
 }
 
@@ -68,9 +70,90 @@ def azulejo_suave(w, h, cor="mel", forca=0.45):
     return Image.blend(liso, azulejo(w, h, cor), forca)
 
 
-def azulejo_solto(w, h, cor="vinho", livre=(), semente=1, quantos=20, tam=(110, 250), destaque=MEL):
+LIMAO, VERDE_SETA = map(rgb, ("B9DE4B", "7AC92E"))  # destaques da versão fresca
+
+
+def _folha(g, u):
+    g.new_sub_path()
+    g.arc(-u, -u, 2 * u, 0, math.pi / 2)
+    g.arc(u, u, 2 * u, math.pi, 1.5 * math.pi)
+    g.close_path()
+
+
+def _gota(g, u):
+    g.move_to(0, -u)
+    g.curve_to(u * 0.35, -u * 0.35, u * 0.68, 0, u * 0.68, u * 0.32)
+    g.arc(0, u * 0.32, u * 0.68, 0, math.pi)
+    g.curve_to(-u * 0.68, 0, -u * 0.35, -u * 0.35, 0, -u)
+    g.close_path()
+
+
+def _gomos(g, u, n=8):
+    """Gomos da rodela de limão."""
+    for i in range(n):
+        g.save()
+        g.rotate(i * 2 * math.pi / n)
+        a = math.pi / n * 0.74
+        g.move_to(u * 0.14, 0)
+        g.line_to(u * 0.7 * math.cos(-a), u * 0.7 * math.sin(-a))
+        g.arc(0, 0, u * 0.7, -a, a)
+        g.close_path()
+        g.restore()
+
+
+def azulejo_fresco(w, h, lado=135, destaque=True):
+    """Azulejo cheio da linha fresca: folha, gota e rodela de limão. Só para salada e calor."""
+    buf = np.zeros((h, w, 4), np.uint8)
+    sup = cairo.ImageSurface.create_for_data(memoryview(buf).cast("B"), cairo.FORMAT_ARGB32, w, h, w * 4)
+    g = cairo.Context(sup)
+    base, claro, esc = [tuple(v / 255 for v in rgb(c)) for c in AZULEJOS["verde"]]
+    limao = tuple(v / 255 for v in LIMAO)
+    for r in range(h // lado + 1):
+        for k in range(w // lado + 1):
+            fundo, fig = [(base, claro), (esc, base), (claro, base), (base, esc)][(k + r * 3) % 4]
+            tipo = "fqrfgqfr"[(k * 3 + r * 5) % 8]
+            if destaque and (k * 5 + r * 3) % 13 == 4:
+                fig = limao
+            u = lado / 2 + 0.4
+            g.save()
+            g.rectangle(k * lado, r * lado, lado, lado)
+            g.clip()
+            g.set_source_rgb(*fundo)
+            g.paint()
+            g.translate(k * lado + lado / 2, r * lado + lado / 2)
+            g.set_source_rgb(*fig)
+            if tipo != "g":
+                g.rotate(((k + 2 * r) % 4) * math.pi / 2)
+            if tipo == "f":
+                _folha(g, u)
+                g.fill()
+                g.set_source_rgb(*fundo)
+                g.set_line_width(4)
+                g.move_to(-u * 0.6, u * 0.6)
+                g.line_to(u * 0.5, -u * 0.5)
+                g.stroke()
+            elif tipo == "q":
+                g.move_to(-u, -u)
+                g.arc(-u, -u, 2 * u, 0, math.pi / 2)
+                g.close_path()
+                g.fill()
+            elif tipo == "g":
+                _gota(g, u * 0.72)
+                g.fill()
+            else:
+                g.arc(0, 0, u * 0.84, 0, 7)
+                g.fill()
+                g.set_source_rgb(*fundo)
+                _gomos(g, u * 0.98)
+                g.fill()
+            g.restore()
+    return Image.fromarray(buf[..., 2::-1].copy())
+
+
+def azulejo_solto(w, h, cor="vinho", livre=(), semente=1, quantos=20, tam=(110, 250), destaque=MEL, fresco=False):
     """Peças do azulejo soltas, em traço fino e com respiro: a versão leve do fundo.
     `livre` são os retângulos (x0, y0, x1, y1) de texto e desenho, onde nada encosta.
+    `fresco=True` troca as peças por folha, gota e rodela de limão (use com cor="verde" e destaque=LIMAO).
     `destaque` é a cor de poucas peças; as outras ficam no tom do fundo."""
     base, claro, esc = [tuple(v / 255 for v in rgb(c)) for c in AZULEJOS[cor]]
     forte = tuple(v / 255 for v in destaque)
@@ -84,6 +167,8 @@ def azulejo_solto(w, h, cor="vinho", livre=(), semente=1, quantos=20, tam=(110, 
     g.set_line_cap(cairo.LINE_CAP_ROUND)
     postas = []
     tipos = ["arcos", "folha", "quarto", "vapor", "anel", "meia", "pontos"]
+    if fresco:
+        tipos = ["folha", "rodela", "gota", "arcos", "folha", "gota", "pontos"]
     tentativa = 0
     while len(postas) < quantos and tentativa < 6000:
         tentativa += 1
@@ -117,6 +202,15 @@ def azulejo_solto(w, h, cor="vinho", livre=(), semente=1, quantos=20, tam=(110, 
             g.move_to(-u * 0.62, u * 0.62)
             g.line_to(u * 0.45, -u * 0.45)
             g.stroke()
+        elif tipo == "gota":
+            g.rotate(-math.pi / 2 * round(math.atan2(g.get_matrix().yx, g.get_matrix().xx) / (math.pi / 2)))
+            _gota(g, u * 0.62)
+            g.stroke()
+        elif tipo == "rodela":
+            g.arc(0, 0, u * 0.92, 0, 7)
+            g.stroke()
+            _gomos(g, u)
+            g.fill()
         elif tipo == "quarto":
             if not vivo:
                 g.set_source_rgb(*esc)
