@@ -19,7 +19,7 @@ from pathlib import Path
 
 RAIZ = Path(__file__).parent
 FILA = RAIZ / "fila"
-# A chave do login unificado (atual) começa com EAA; a do login antigo do Instagram, com IG.
+# A chave da Página ou do login unificado começa com EAA; a do login antigo do Instagram, com IG.
 API_UNIFICADO = "https://graph.facebook.com/v26.0"
 API_INSTAGRAM = "https://graph.instagram.com/v25.0"
 CONTA = "prosamineirabr"
@@ -104,7 +104,14 @@ def conta(chave):
         eu = api("GET", "me", chave, fields="user_id,username")
         contas = {eu.get("username"): eu.get("user_id")}
     else:
-        lista = api("GET", "me/assigned_instagram_accounts", chave, fields="id,username").get("data", [])
+        # A chave pode ser da Página do Facebook (o "me" é a Página) ou do login unificado.
+        try:
+            pagina = api("GET", "me", chave, fields="instagram_business_account{id,username}")
+            lista = [pagina["instagram_business_account"]] if pagina.get("instagram_business_account") else []
+        except Falha:
+            lista = []
+        if not lista:
+            lista = api("GET", "me/assigned_instagram_accounts", chave, fields="id,username").get("data", [])
         contas = {c.get("username"): c.get("id") for c in lista}
     if not contas.get(CONTA):
         nomes = ", ".join(f"@{n}" for n in contas if n) or "nenhuma conta"

@@ -21,6 +21,7 @@ class Testes(unittest.TestCase):
         (self.r / "artes").mkdir()
         (self.r / "artes/a.jpg").write_bytes(b"\xff\xd8\xff\xe0")
         self.gits, self.chamadas, self.usuario, self.estado = [], [], "prosamineirabr", "FINISHED"
+        self.pagina = "erro"
         for alvo, novo in ((mock.patch.multiple(p, RAIZ=self.r, FILA=self.r / "fila", git=self.git, api=self.api), None),
                            (mock.patch.dict("os.environ", {"IG_TOKEN": "x", "GITHUB_REPOSITORY": "a/b"}), None)):
             alvo.start()
@@ -32,6 +33,10 @@ class Testes(unittest.TestCase):
 
     def api(self, metodo, caminho, chave, **d):
         self.chamadas.append((metodo, caminho, d))
+        if caminho == "me" and "instagram_business_account" in d["fields"]:
+            if self.pagina == "erro":
+                raise p.Falha("campo não existe")
+            return {"id": "77"} | ({"instagram_business_account": {"id": "1", "username": self.usuario}} if self.pagina else {})
         if caminho == "me":
             return {"user_id": "1", "username": self.usuario}
         if caminho == "me/assigned_instagram_accounts":
@@ -85,6 +90,14 @@ class Testes(unittest.TestCase):
         self.assertIn("graph.instagram.com", p.servidor("IGAAx"))
         for chave in ("EAAx", "IGAAx"):
             self.assertEqual(p.conta(chave), "1")
+
+    def test_chave_da_pagina(self):
+        self.pagina = "ligada"
+        self.assertEqual(p.conta("EAAx"), "1")
+        self.assertEqual([c[1] for c in self.chamadas], ["me"])
+        self.usuario = "outra"
+        with self.assertRaises(p.Falha):
+            p.conta("EAAx")
 
     def test_avisa_imagem_de_ia(self):
         self.post(ia=True)
