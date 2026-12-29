@@ -15,6 +15,9 @@
   Foto de Hailey Tong, no Unsplash (licença gratuita).
 - `reuniao` (mastim de óculos): terça ou quarta, 10h30. Foto de Ben Moreland, Unsplash.
 - `corgi`: segunda a sexta, às 14h em ponto (sábado fecha às 14h). Foto de Alvan Nee, Unsplash.
+- `grito` ("14h29"): só segunda a sexta, perto das 13h30. No sábado fecha às 14h e a arte não serve.
+  Gravura de Edvard Munch, imagem do Art Institute of Chicago no Unsplash.
+- `monalisa`: 12h. Foto de The Free Birds, Unsplash. `pensador`: 10h. Foto de Valentin Kremer, Unsplash.
 - `pia`: segunda. `geladeira`: fim do mês. `gato`: sexta ou sábado.
 - `*-leve` é a mesma arte com o grafismo solto. Use uma das duas, nunca as duas.
 - `ideia-1`, `ideia-2` e `propaganda-buffet-feed` têm 1080x1350: vão para o feed ou WhatsApp, não para story.

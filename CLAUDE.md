@@ -44,6 +44,8 @@ O Paulo recusou arte com cara de IA e de panfleto (foto perfeita, chamada, telef
   do restaurante. No máximo uma por semana.
 - **Guarde toda arte que o Paulo aprovar, na hora**, em `artes/prontas/` (ou `artes/pendentes/`, se faltar confirmar algo),
   com o código em `artes/codigo/` e uma linha em `artes/LEIA-ME.md`. Só vão para a fila quando ele escolher o dia.
+- Também aprovada: **obra de arte com fome** (O Grito, Mona Lisa, O Pensador). Só obra em domínio público e muito conhecida,
+  com frase curta. Uma a cada duas ou três semanas.
 - Outras ideias aprovadas: pergunta com dois pratos ("As duas. Aqui é por quilo."), termômetro com comida por temperatura e
   soma de ingredientes (repolho + maçã + batata palha). A soma espera uma foto boa do prato: a que temos não serviu.
 - Não faça piada com morango. Ideia descartada pelo Paulo.
