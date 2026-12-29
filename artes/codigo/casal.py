@@ -18,5 +18,5 @@ for i,(lado,s) in enumerate(C):
 print(y)
 Y=1405; a.paste(azulejo(1080,1920-Y,'vinho'),(0,Y)); ImageDraw.Draw(a).rectangle((0,Y-6,1080,Y+6),fill=CREME)
 z=texto(a,'Aqui cada um',Y+58,960,CREME,x=60,alt=86); z=texto(a,'escolhe o que quer.',z+32,960,MEL,x=60,alt=86); print(z)
-z2=texto(a,'Venha almoçar com a gente',z+54,620,CREME,x=60,alt=40); texto(a,'a partir das 11h.',z2+20,620,CREME,x=60,alt=40); logo(a,z+42,270,x=750)
+z2=texto(a,'Almoce com a gente',z+54,620,CREME,x=60,alt=40); texto(a,'a partir das 11h.',z2+20,620,CREME,x=60,alt=40); logo(a,z+42,270,x=750)
 salvar(a,'casal-story.jpg')
