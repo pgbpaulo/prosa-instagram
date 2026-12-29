@@ -102,12 +102,17 @@ De vez em quando (cerca de um em cada quatro posts) saia da receita de propósit
 - Apague marca que apareça. Não use foto em que alguém pareça criança trabalhando.
 - Nunca para comida: comida, só a do restaurante.
 
-## Rotina de sábado
-1. O Paulo manda de 3 a 4 pratos por dia da semana seguinte.
-2. Passe cada um pelo "Aceite do post" e responda: pronto, foto nova (com o motivo), sem foto ou trocar de prato.
-3. A foto nova só sai no dia em que o prato é feito. Enquanto isso, sugira outro prato do mesmo dia.
-4. Varie com posts gerais: marmita, clima (confira a previsão), equipe, avisos.
-5. Mande as artes para aprovar e só então ponha na fila.
+## Rotina diária (substitui a lista de sábado)
+O Paulo não manda lista. Todo dia, na véspera, proponha **um** post para o dia seguinte e pergunte se ele aprova.
+1. Veja `CALENDARIO.md`. Se o dia seguinte tem arte, confira a condição (previsão, prato, dia da semana). Se não tem ou a
+   condição falhou, use outra de `artes/prontas/` que não saiu nos últimos 45 dias, ou crie uma nova.
+2. Domingo e dia fechado não têm post. Não pergunte nada para esses dias.
+3. Mande a imagem com uma pergunta curta: a arte, a hora sugerida e, se houver, um único cuidado. Sem relatório.
+4. Se o post depende de um prato, pergunte na mesma mensagem se ele vai ter amanhã. Nunca suponha o cardápio.
+5. Aprovou: marque `aprovada` no calendário e, se a chave do Instagram já existir, ponha na fila. Sem a chave, ele posta pelo celular.
+6. Recusou: marque `recusada`, anote o motivo em "O que o Paulo já recusou" se for de gosto e ofereça uma troca, só uma.
+7. Não respondeu: não sai. Não cobre; no dia seguinte, pergunte só sobre o próximo.
+8. Mantenha pelo menos uma semana planejada à frente. Varie tipo, fundo e peso do azulejo.
 
 ## Fila
 Um arquivo por post em `fila/`, por exemplo `2027-01-04-segunda.json`:

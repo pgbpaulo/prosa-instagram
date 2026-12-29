@@ -1,0 +1,23 @@
+# Calendário
+
+Situações: `ideia` (planejado, ainda não perguntado), `proposta` (perguntado, sem resposta), `aprovada`, `recusada`, `fechado`.
+Só a resposta do Paulo muda para `aprovada`. Sem resposta, não sai.
+
+| Data | Dia | Hora | Arte | Situação | Condição ou observação |
+|---|---|---|---|---|---|
+| 2026-12-30 | quarta | 09h30 | calor | ideia | previsão de sol e calor |
+| 2026-12-31 | quinta | 09h30 | casal | ideia | o aviso de "até às 14h" vem antes e tem prioridade |
+| 2027-01-01 | sexta | - | - | fechado | |
+| 2027-01-02 | sábado | - | - | fechado | |
+| 2027-01-04 | segunda | 10h00 | pia | ideia | volta do feriado |
+| 2027-01-05 | terça | 10h00 | lista-leve | ideia | |
+| 2027-01-06 | quarta | 13h30 | grito | ideia | só de segunda a sexta |
+| 2027-01-07 | quinta | 06h00 | produtor | ideia | |
+| 2027-01-08 | sexta | 10h00 | sexta | ideia | só se tiver picanha; senão, usar fome |
+| 2027-01-09 | sábado | 10h00 | gato | ideia | único bicho do mês |
+| 2027-01-11 | segunda | 10h30 | bateria | ideia | |
+| 2027-01-12 | terça | 10h59 | falta-um-minuto | ideia | |
+| 2027-01-13 | quarta | 11h00 | pouquinho-leve | ideia | |
+| 2027-01-14 | quinta | 10h00 | propaganda-buffet-story | ideia | |
+| 2027-01-15 | sexta | 10h00 | fome | ideia | trocar se já saiu no dia 8 |
+| 2027-01-16 | sábado | 10h00 | termometro | ideia | só com calor; senão, criar outra |
