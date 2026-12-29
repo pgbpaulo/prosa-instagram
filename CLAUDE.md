@@ -42,7 +42,10 @@ O Paulo recusou arte com cara de IA e de panfleto (foto perfeita, chamada, telef
 - Também aprovada: **situação do dia a dia**. Imagem de algo que todo mundo vive (pia cheia, geladeira vazia, cachorro com
   fome, gato no fogão) e o Prosa como solução. A imagem pode ser de IA ou de banco, porque não é comida nossa: comida, só a
   do restaurante. No máximo uma por semana.
-- Artes já aprovadas e sem data ficam em `artes/prontas/`. Só vão para a fila quando o Paulo escolher o dia.
+- **Guarde toda arte que o Paulo aprovar, na hora**, em `artes/prontas/` (ou `artes/pendentes/`, se faltar confirmar algo),
+  com o código em `artes/codigo/` e uma linha em `artes/LEIA-ME.md`. Só vão para a fila quando ele escolher o dia.
+- Outras ideias aprovadas: pergunta com dois pratos ("As duas. Aqui é por quilo."), termômetro com comida por temperatura e
+  soma de ingredientes (repolho + maçã + batata palha). A soma espera uma foto boa do prato: a que temos não serviu.
 - Não faça piada com morango. Ideia descartada pelo Paulo.
 
 ## O que muda em cada post

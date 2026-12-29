@@ -1,0 +1,16 @@
+# Artes
+
+- `prontas/`: aprovadas pelo Paulo, sem data. Podem ir para a fila quando ele escolher o dia.
+- `pendentes/`: o desenho foi aprovado, mas falta confirmar algo antes de postar.
+- `codigo/`: como cada arte foi feita. Serve de referência; as fotos originais ficam no Drive, então nem todo script roda daqui.
+
+## O que falta nas pendentes
+- `dupla*`: só num dia em que o buffet tenha picanha **e** tilápia.
+- `setas-fresco*`: falta o Paulo confirmar os nomes dos pratos.
+
+## Quando usar as prontas
+- `sexta`: só na sexta, e com picanha no buffet. `falta-um-minuto` e `cachorro`: às 10h59 (não na mesma semana).
+- `calor` e `termometro`: só com previsão de calor. `produtor`: cedo, perto das 6h.
+- `pia`: segunda. `geladeira`: fim do mês. `gato`: sexta ou sábado.
+- `*-leve` é a mesma arte com o grafismo solto. Use uma das duas, nunca as duas.
+- `ideia-1`, `ideia-2` e `propaganda-buffet-feed` têm 1080x1350: vão para o feed ou WhatsApp, não para story.
