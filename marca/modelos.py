@@ -1,4 +1,6 @@
 """Modelos de arte. São pontos de partida: em cada post mantenha o estilo e varie a composição."""
+import random
+
 from PIL import Image, ImageDraw, ImageFilter, ImageOps
 
 from .estilo import ALTURA, CREME, ESCURO, L, MEL, VINHO, azulejo, forma, logo, panela, texto
@@ -39,7 +41,7 @@ def aviso_dia(titulo, dia, data, detalhe, fecho=None, formato="story"):
 
 
 def aviso_placa(titulo, data, volta, fecho=None, formato="story", cores="mel"):
-    """Plaquinha de porta pendurada, para dia fechado. EM TESTE: falta o Paulo escolher a cor."""
+    """Plaquinha de porta pendurada, para dia fechado. Mel é a cor da casa; azul só no fim de ano."""
     st = formato == "story"
     h = ALTURA[formato]
     a = azulejo(L, h, cores)
@@ -112,4 +114,80 @@ def prato_cartao(foto, linhas, complemento=None, centro=(0.5, 0.5), selo="Hoje t
     if complemento:
         texto(a, complemento, y + 34, 660, MEL, x=60, alt=80)
     logo(a, 1712, 270, x=60)
+    return a
+
+
+def _etiqueta(produto, campos, rodape, w=800, h=690):
+    """Etiqueta de balança. `campos` são até três pares (nome, valor)."""
+    n = 2  # desenha em dobro para a borda ficar lisa
+    e = Image.new("RGB", (w * n, h * n), CREME)
+    d = ImageDraw.Draw(e)
+
+    def tx(s, x, y, larg, alt, cor=ESCURO):
+        texto(e, s, y * n, larg * n, cor, x=x * n, alt=alt * n)
+
+    def traco(y, esp):
+        d.rectangle((44 * n, y * n, (w - 44) * n, (y + esp) * n), fill=ESCURO)
+
+    tx("Prosa Mineira", 44, 44, 400, 34, VINHO)
+    tx("Por quilo", w - 184, 44, 140, 34, VINHO)
+    traco(100, 5)
+    tx("Produto", 44, 132, 200, 24, VINHO)
+    tx(produto, 44, 176, w - 88, 146)
+    traco(352, 3)
+    for x, (nome, valor) in zip((44, 302, 530), campos):
+        tx(nome, x, 380, 200, 24, VINHO)
+        tx(valor, x, 420, 225, 38)
+    sorte, x = random.Random(7), 44
+    while x < w - 52:
+        b = sorte.choice((3, 3, 5, 8, 11))
+        d.rectangle((x * n, 500 * n, min(x + b, w - 44) * n, 610 * n), fill=ESCURO)
+        x += b + sorte.choice((4, 5, 8))
+    tx(rodape, 44, 634, w - 88, 26, VINHO)
+    borda = Image.new("L", e.size)
+    ImageDraw.Draw(borda).rounded_rectangle((2, 2, w * n - 3, h * n - 3), 26 * n, fill=255)
+    e.putalpha(borda)
+    return e
+
+
+def etiqueta(produto, campos, rodape, linhas=(), foto=None, centro=(0.5, 0.5), formato="whatsapp", giro=5, larg=800, y=None, alt_foto=None):
+    """Etiqueta de balança colada no fundo vinho, com chamada em `linhas`, ou em cima de uma foto. APROVADO.
+    Com foto, a etiqueta não pode tampar a parte mais bonita do prato: ajuste `y` e `alt_foto`."""
+    h = ALTURA[formato]
+    a = Image.new("RGB", (L, h), VINHO)
+    if foto:
+        a.paste(_foto(foto, L, alt_foto or h, centro), (0, 0))
+    topo = 78 if formato != "story" else 190
+    for s, cor in zip(linhas, (CREME, MEL)):
+        topo = texto(a, s, topo, 960, cor, x=60) + 34
+    e = _etiqueta(produto, campos, rodape).rotate(giro, Image.BICUBIC, expand=True)
+    e = e.resize((larg, round(larg * e.height / e.width)), Image.LANCZOS)
+    px, py = (L - larg) // 2, y if y is not None else (topo + h - e.height) // 2
+    sombra = Image.new("L", a.size)
+    sombra.paste(e.getchannel("A").point(lambda v: int(v * 0.45)), (px + 10, py + 20))
+    a.paste(Image.new("RGB", a.size, (20, 2, 8)), (0, 0), sombra.filter(ImageFilter.GaussianBlur(16)))
+    a.paste(e, (px, py), e)
+    return a
+
+
+def prato_palavras(palavras, chamada="Prato cheio é aqui"):
+    """Comida empilhada em palavras, da ponta (topo) à base. De 4 a 6 palavras. APROVADO."""
+    a = Image.new("RGB", (L, 1350), MEL)
+    giros, lados = (1, -2, 3, -3, 6, -7), (-14, 34, -24, 60, -70, 46)
+    cores = (CREME, ESCURO, VINHO, ESCURO, VINHO, CREME)
+    base = list(reversed(palavras))
+    peso = (186, 150, 138, 124, 118, 84)[: len(base)]
+    k = 850 / (sum(peso) + 30 * len(base))
+    y = 1056
+    for i, s in enumerate(base):
+        cap = round(min(peso[i] * k, 210))
+        q = Image.new("L", (L, cap + 160))
+        texto(q, s, 80, 860, 255, alt=cap)
+        q = q.rotate(giros[i], Image.BICUBIC)
+        y -= cap + 30
+        # recorta a folga transparente para as palavras encostarem sem se cobrir
+        a.paste(Image.new("RGB", q.size, cores[i]), (lados[i], y - 80 + 15), q)
+    forma(a, lambda d, s: (d.pieslice((130 * s, 955 * s, 950 * s, 1205 * s), 0, 180, fill=255), d.rounded_rectangle((80 * s, 1068 * s, 1000 * s, 1096 * s), 14 * s, fill=255)), CREME)
+    texto(a, chamada, 1246, 560, VINHO, x=60)
+    logo(a, 1214, 230, VINHO, x=790)
     return a

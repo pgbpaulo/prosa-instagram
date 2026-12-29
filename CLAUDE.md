@@ -11,7 +11,7 @@ Todo post passa por esta conferência antes de ir para o Paulo. Se não seguir a
 corrija ou recuse, mesmo que o pedido seja dele: diga qual regra falhou e o que fazer. A palavra final é dele.
 
 1. **Vale para todo post:** se a foto não serve (escura, tremida, cortada, com pegador na frente,
-   travessa vazia), peça para tirar outra e explique como. Só retoque com IA o que for luz, fundo ou sujeira.
+   travessa vazia), peça para tirar outra e explique como. Se a IA resolver sem mudar o prato, pode usar.
 2. **Vale só para post de prato:** se o prato não é instagramável, não peça foto nova dele. Peça para
    criar o post com outro prato e sugira qual, de preferência do mesmo dia.
    - É instagramável quando dá para reconhecer em um segundo, o ingrediente principal aparece e tem cor
@@ -22,6 +22,14 @@ corrija ou recuse, mesmo que o pedido seja dele: diga qual regra falhou e o que 
 ## O que nunca muda
 - Letra Anton, em maiúsculas. Cores: vinho, mel e creme. Fundo de azulejo. Logo do Prosa.
 - Tudo isso está em `marca/estilo.py`. Outra cor só como exceção, e perguntando antes.
+
+## Como criar: uma ideia por post
+O Paulo recusou arte com cara de IA e de panfleto (foto perfeita, chamada, telefone, horário e endereço juntos).
+- Cada post tem uma ideia só, que se entende em um segundo. O resto vai na legenda.
+- Procure o que só o Prosa tem: comida por quilo, balança, plaquinha escrita à mão, fartura do buffet.
+- Assine sempre com o nome ou a logo: a marca ainda não é conhecida a ponto de se esconder.
+- Ideias aprovadas: **etiqueta de balança** (`etiqueta`) e **prato de palavras** (`prato_palavras`).
+- Não faça piada com morango. Ideia descartada pelo Paulo.
 
 ## O que muda em cada post
 - A composição. Mantenha o estilo, mas não repita o mesmo desenho trocando só as palavras.
@@ -43,8 +51,9 @@ corrija ou recuse, mesmo que o pedido seja dele: diga qual regra falhou e o que 
 
 ## Fotos de comida
 - Originais no Google Drive, pasta "Prosa Mineira". Não suba originais para cá.
-- IA (Canva) só para retocar a foto real: luz, fundo, tirar pegadores. Não trocar nem inventar comida.
-  Compare sempre com a original e avise o que mudou.
+- Foto e redesenho por IA (Canva) são liberados onde ajudarem, partindo sempre da foto real do prato.
+  O cliente tem de receber o que viu: não troque o prato nem acrescente ingrediente.
+  Compare com a original e avise o que mudou.
 - Prato que não é instagramável não vira arte (ver "Aceite do post"). Pode ser citado na legenda.
 
 ## Rotina de sábado
