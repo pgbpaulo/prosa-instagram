@@ -5,7 +5,7 @@ Só a resposta do Paulo muda para `aprovada`. Sem resposta, não sai.
 
 | Data | Dia | Hora | Arte | Situação | Condição ou observação |
 |---|---|---|---|---|---|
-| 2026-12-30 | quarta | 10h00 | casal | aprovada | estreia do robô, na fila |
+| 2026-12-30 | quarta | 10h00 | casal | proposta | estreia do robô; em ajuste, falta o ok final |
 | 2026-12-31 | quinta | 09h30 | pouquinho | ideia | o aviso de "até às 14h" vem antes e tem prioridade |
 | 2027-01-01 | sexta | - | - | fechado | |
 | 2027-01-02 | sábado | - | - | fechado | |
