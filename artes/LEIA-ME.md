@@ -11,6 +11,8 @@
 ## Quando usar as prontas
 - `sexta`: só na sexta, e com picanha no buffet. `falta-um-minuto` e `cachorro`: às 10h59 (não na mesma semana).
 - `calor` e `termometro`: só com previsão de calor. `produtor`: cedo, perto das 6h.
+- `produtor-cheia` ("Caixa cheia, prato cheio"): manhã, perto das 10h. Não na mesma semana de `produtor`.
+  Foto de Hailey Tong, no Unsplash (licença gratuita).
 - `pia`: segunda. `geladeira`: fim do mês. `gato`: sexta ou sábado.
 - `*-leve` é a mesma arte com o grafismo solto. Use uma das duas, nunca as duas.
 - `ideia-1`, `ideia-2` e `propaganda-buffet-feed` têm 1080x1350: vão para o feed ou WhatsApp, não para story.

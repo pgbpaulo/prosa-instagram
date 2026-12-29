@@ -59,6 +59,8 @@ O Paulo recusou arte com cara de IA e de panfleto (foto perfeita, chamada, telef
 - Frases com "jeito mineiro" ("uai", "ô trem bão"): soam falsas.
 - Cara de bistrô, de praça de alimentação ou visual muito claro e clean.
 - Marmita triste no micro-ondas ("De novo?").
+- Foto de banco com gente trabalhando na lavoura ("Quem corre assim..." e "Até a roça para ao meio-dia"). A aprovada mostra
+  o morango no pé, sem ninguém em destaque.
 - Vídeo, por enquanto.
 
 ## Avisos de horário e feriado
@@ -73,6 +75,11 @@ O Paulo recusou arte com cara de IA e de panfleto (foto perfeita, chamada, telef
   O cliente tem de receber o que viu: não troque o prato nem acrescente ingrediente.
   Compare com a original e avise o que mudou.
 - Prato que não é instagramável não vira arte (ver "Aceite do post"). Pode ser citado na legenda.
+
+## Foto de banco
+- Unsplash e Pexels: gratuitas para uso comercial. Baixe pelo navegador do Paulo e anote o fotógrafo em `artes/LEIA-ME.md`.
+- Apague marca que apareça. Não use foto em que alguém pareça criança trabalhando.
+- Nunca para comida: comida, só a do restaurante.
 
 ## Rotina de sábado
 1. O Paulo manda de 3 a 4 pratos por dia da semana seguinte.
