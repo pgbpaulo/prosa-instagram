@@ -68,6 +68,85 @@ def azulejo_suave(w, h, cor="mel", forca=0.45):
     return Image.blend(liso, azulejo(w, h, cor), forca)
 
 
+def azulejo_solto(w, h, cor="vinho", livre=(), semente=1, quantos=20, tam=(110, 250), destaque=MEL):
+    """Peças do azulejo soltas, em traço fino e com respiro: a versão leve do fundo.
+    `livre` são os retângulos (x0, y0, x1, y1) de texto e desenho, onde nada encosta.
+    `destaque` é a cor de poucas peças; as outras ficam no tom do fundo."""
+    base, claro, esc = [tuple(v / 255 for v in rgb(c)) for c in AZULEJOS[cor]]
+    forte = tuple(v / 255 for v in destaque)
+    claro = tuple(min(1, b + (c - b) * 1.6) for b, c in zip(base, claro))  # traço fino pede mais contraste
+    sorte = np.random.default_rng(semente)
+    buf = np.zeros((h, w, 4), np.uint8)
+    sup = cairo.ImageSurface.create_for_data(memoryview(buf).cast("B"), cairo.FORMAT_ARGB32, w, h, w * 4)
+    g = cairo.Context(sup)
+    g.set_source_rgb(*base)
+    g.paint()
+    g.set_line_cap(cairo.LINE_CAP_ROUND)
+    postas = []
+    tipos = ["arcos", "folha", "quarto", "vapor", "anel", "meia", "pontos"]
+    tentativa = 0
+    while len(postas) < quantos and tentativa < 6000:
+        tentativa += 1
+        # as maiores primeiro; depois as pequenas ocupam o que sobrou
+        t = tam[1] - (tam[1] - tam[0]) * min(1, tentativa / 2500)
+        x, y = sorte.uniform(-t * 0.2, w + t * 0.2), sorte.uniform(-t * 0.2, h + t * 0.2)
+        r = t * 0.62
+        if any(math.hypot(x - a, y - b) < r + c + 22 for a, b, c in postas):
+            continue
+        if any(a - r < x < c + r and b - r < y < d + r for a, b, c, d in livre):
+            continue
+        n = len(postas)
+        postas.append((x, y, r))
+        tipo, u = tipos[n % len(tipos)], t / 2
+        vivo = n % 4 == 1
+        g.save()
+        g.translate(x, y)
+        g.rotate(sorte.integers(0, 4) * math.pi / 2 + sorte.uniform(-0.25, 0.25))
+        g.set_source_rgb(*(forte if vivo else claro))
+        g.set_line_width(5 if vivo else 7)
+        if tipo == "arcos":
+            for z in (1, 0.7, 0.4):
+                g.new_sub_path()
+                g.arc(-u, -u, 2 * u * z, 0, math.pi / 2)
+            g.stroke()
+        elif tipo == "folha":
+            g.arc(-u, -u, 2 * u, 0, math.pi / 2)
+            g.arc(u, u, 2 * u, math.pi, 1.5 * math.pi)
+            g.close_path()
+            g.stroke()
+            g.move_to(-u * 0.62, u * 0.62)
+            g.line_to(u * 0.45, -u * 0.45)
+            g.stroke()
+        elif tipo == "quarto":
+            if not vivo:
+                g.set_source_rgb(*esc)
+            g.move_to(-u, -u)
+            g.arc(-u, -u, 2 * u, 0, math.pi / 2)
+            g.close_path()
+            g.stroke() if vivo else g.fill()
+        elif tipo == "vapor":
+            for k in (-0.55, 0, 0.55):
+                for i in range(41):
+                    a, b = k * u + 0.13 * u * math.sin(i / 40 * 2 * math.pi), -0.75 * u + 1.5 * u * i / 40
+                    g.line_to(a, b) if i else g.move_to(a, b)
+                g.stroke()
+        elif tipo == "anel":
+            g.arc(0, 0, u * 0.7, 0, 7)
+            g.stroke()
+            g.arc(0, 0, u * 0.26, 0, 7)
+            g.fill()
+        elif tipo == "meia":
+            g.arc(0, 0, u * 0.85, 0, math.pi)
+            g.close_path()
+            g.stroke()
+        else:
+            for i in range(9):
+                g.arc((i % 3 - 1) * u * 0.55, (i // 3 - 1) * u * 0.55, u * 0.085, 0, 7)
+                g.fill()
+        g.restore()
+    return Image.fromarray(buf[..., 2::-1].copy())
+
+
 def texto(img, s, y, larg, cor, x=None, alt=None):
     """Escreve em maiúsculas ocupando até `larg` (e até `alt` de altura). x=None centraliza.
     `y` é o topo das letras sem contar acento. Devolve a base das letras."""
