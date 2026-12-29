@@ -1,0 +1,37 @@
+name: Publicar no Instagram
+
+# DESLIGADO: por enquanto só roda na mão. Para ligar, com o ok do Paulo, tire o # das duas linhas.
+on:
+  workflow_dispatch:
+    inputs:
+      modo:
+        description: conferir não publica nada
+        type: choice
+        options: [conferir, publicar]
+        default: conferir
+  # schedule:
+  #   - cron: "7,22,37,52 11-22 * * 1-6"   # 8h às 19h de Brasília, segunda a sábado
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publicar
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - run: python3 -m unittest discover -s tests
+      - run: |
+          git config user.name "prosa-instagram"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python3 publicar.py "$MODO"
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          MODO: ${{ inputs.modo || 'publicar' }}
