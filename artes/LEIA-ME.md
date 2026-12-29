@@ -7,6 +7,8 @@
 ## O que falta nas pendentes
 - `dupla*`: só num dia em que o buffet tenha picanha **e** tilápia.
 - `setas-fresco*`: falta o Paulo confirmar os nomes dos pratos.
+- `coca-almoco` ("Prato, garfo, faca / e isso aqui."): o Paulo mandou guardar, talvez use. Não propor na rotina nem postar sem ele pedir.
+  Só em dia com Coca de vidro gelada; não usar em anúncio pago. Montagem de duas fotos de Andrey Ilkevich, Unsplash (T4C52dBWe7A e qyRPTxFzEq8).
 
 ## Quando usar as prontas
 - `sexta`: só na sexta, e com picanha no buffet. `falta-um-minuto` e `cachorro`: às 10h59 (não na mesma semana).
