@@ -34,6 +34,8 @@ class Testes(unittest.TestCase):
         self.chamadas.append((metodo, caminho, d))
         if caminho == "me":
             return {"user_id": "1", "username": self.usuario}
+        if caminho == "me/assigned_instagram_accounts":
+            return {"data": [{"id": "9", "username": "outra"}, {"id": "1", "username": self.usuario}]}
         if caminho == "1/media":
             # a marca "publicando" já tem de estar gravada antes do primeiro envio
             self.assertEqual(self.ler()["situacao"], "publicando")
@@ -77,6 +79,17 @@ class Testes(unittest.TestCase):
             p.main("publicar", AGORA)
         self.assertEqual(self.enviados(), [])
         self.assertEqual(self.ler()["situacao"], "aprovado")
+
+    def test_login_antigo_e_novo(self):
+        self.assertIn("graph.facebook.com", p.servidor("EAAx"))
+        self.assertIn("graph.instagram.com", p.servidor("IGAAx"))
+        for chave in ("EAAx", "IGAAx"):
+            self.assertEqual(p.conta(chave), "1")
+
+    def test_avisa_imagem_de_ia(self):
+        self.post(ia=True)
+        p.main("publicar", AGORA)
+        self.assertEqual(self.enviados()[0][2]["is_ai_generated"], "true")
 
     def test_erro_nao_repete(self):
         self.estado = "ERROR"

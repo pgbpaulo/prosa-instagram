@@ -19,7 +19,9 @@ from pathlib import Path
 
 RAIZ = Path(__file__).parent
 FILA = RAIZ / "fila"
-API = "https://graph.instagram.com/v25.0"
+# A chave do login unificado (atual) começa com EAA; a do login antigo do Instagram, com IG.
+API_UNIFICADO = "https://graph.facebook.com/v26.0"
+API_INSTAGRAM = "https://graph.instagram.com/v25.0"
 CONTA = "prosamineirabr"
 ATRASO_MAXIMO = timedelta(hours=2)
 SITUACOES = {"rascunho", "aprovado", "publicando", "publicado", "atrasado", "erro"}
@@ -29,9 +31,13 @@ class Falha(Exception):
     pass
 
 
+def servidor(chave):
+    return API_INSTAGRAM if chave.startswith("IG") else API_UNIFICADO
+
+
 def api(metodo, caminho, chave, **dados):
     corpo = urllib.parse.urlencode(dados)
-    url = f"{API}/{caminho}" + (f"?{corpo}" if metodo == "GET" and corpo else "")
+    url = f"{servidor(chave)}/{caminho}" + (f"?{corpo}" if metodo == "GET" and corpo else "")
     req = urllib.request.Request(url, method=metodo, data=corpo.encode() if metodo == "POST" else None)
     req.add_header("Authorization", f"Bearer {chave}")
     try:
@@ -94,10 +100,16 @@ def endereco(imagem):
 
 
 def conta(chave):
-    eu = api("GET", "me", chave, fields="user_id,username")
-    if eu.get("username") != CONTA:
-        raise Falha(f"a chave é de @{eu.get('username')}, e não de @{CONTA}")
-    return eu["user_id"]
+    if servidor(chave) == API_INSTAGRAM:
+        eu = api("GET", "me", chave, fields="user_id,username")
+        contas = {eu.get("username"): eu.get("user_id")}
+    else:
+        lista = api("GET", "me/assigned_instagram_accounts", chave, fields="id,username").get("data", [])
+        contas = {c.get("username"): c.get("id") for c in lista}
+    if not contas.get(CONTA):
+        nomes = ", ".join(f"@{n}" for n in contas if n) or "nenhuma conta"
+        raise Falha(f"a chave dá acesso a {nomes}, e não a @{CONTA}")
+    return contas[CONTA]
 
 
 def enviar(post, chave, ig, url, pausa=60):
@@ -106,6 +118,8 @@ def enviar(post, chave, ig, url, pausa=60):
         dados["media_type"] = "STORIES"
     elif post.get("legenda"):
         dados["caption"] = post["legenda"]
+    if post.get("ia"):
+        dados["is_ai_generated"] = "true"
     caixa = api("POST", f"{ig}/media", chave, **dados)["id"]
     for tentativa in range(6):
         estado = api("GET", caixa, chave, fields="status_code").get("status_code")
