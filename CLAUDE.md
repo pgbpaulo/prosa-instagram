@@ -50,6 +50,19 @@ O Paulo recusou arte com cara de IA e de panfleto (foto perfeita, chamada, telef
   soma de ingredientes (repolho + maçã + batata palha). A soma espera uma foto boa do prato: a que temos não serviu.
 - Não faça piada com morango. Ideia descartada pelo Paulo.
 
+## A cara do post (o tradicional)
+- Frase grande em duas partes, em cores diferentes: a primeira prepara, a segunda resolve ("A louça de hoje / é nossa.").
+- Uma imagem só mandando na arte. Foto e cor separadas por uma linha creme.
+- Rodapé discreto: uma informação útil à esquerda, logo à direita. Varie ou tire a informação quando não fizer falta.
+- Humor de situação que o cliente vive, com frase curta e seca. Melhor quando a piada é sobre ele.
+
+## Fora do tradicional, para variar
+De vez em quando (cerca de um em cada quatro posts) saia da receita de propósito. O Paulo pediu essa variação.
+- Linha fresca verde. Texto direto em cima da foto, com ela na tela toda. Letra à mão com setinha. Só desenho. Só texto.
+- Outras saídas são bem-vindas, mas a primeira de cada tipo vai como teste: avise que é diferente e espere a aprovação.
+- Mesmo fora da receita ficam três coisas: letra Anton no título, a logo e pelo menos uma cor da marca.
+- Texto sobre foto: escureça só a área do texto e nunca cubra o rosto ou a parte principal da imagem.
+
 ## O que muda em cada post
 - A composição. Mantenha o estilo, mas não repita o mesmo desenho trocando só as palavras.
 - Os modelos de `marca/modelos.py` são ponto de partida.
@@ -101,6 +114,9 @@ Um arquivo por post em `fila/`, por exemplo `2027-01-04-segunda.json`:
 - `situacao`: rascunho, aprovado, publicando, publicado, atrasado ou erro.
 - Post parado em `publicando`: veja no Instagram se saiu antes de mexer.
 - Mais de 2 horas atrasado não é publicado.
+
+## A fazer
+- Montar a primeira grade do feed (1080x1350) com cerca de nove artes aprovadas. O Paulo quer, mas ainda não agora.
 
 ## Comandos
 - `pip install -r requirements.txt`
