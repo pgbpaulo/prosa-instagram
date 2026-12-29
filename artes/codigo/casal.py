@@ -17,6 +17,6 @@ for i,(lado,s) in enumerate(C):
     forma(a,f,cor); texto(a,s,y+pv+6,900,tx,x=x+ph,alt=cap); y+=h+16
 print(y)
 Y=1405; a.paste(azulejo(1080,1920-Y,'vinho'),(0,Y)); ImageDraw.Draw(a).rectangle((0,Y-6,1080,Y+6),fill=CREME)
-z=texto(a,'Aqui cada um',Y+58,960,CREME,x=60,alt=86); z=texto(a,'pega o que quer.',z+32,960,MEL,x=60,alt=86); print(z)
-texto(a,'Almoço por quilo, a partir das 11h',z+52,500,CREME,x=60); logo(a,z+8,270,x=750)
+z=texto(a,'Aqui cada um',Y+58,960,CREME,x=60,alt=86); z=texto(a,'escolhe o que quer.',z+32,960,MEL,x=60,alt=86); print(z)
+texto(a,'Almoço por quilo, a partir das 11h',z+52,500,CREME,x=60); logo(a,z+42,270,x=750)
 salvar(a,'casal-story.jpg')
