@@ -61,6 +61,8 @@ O Paulo recusou arte com cara de IA e de panfleto (foto perfeita, chamada, telef
 - Marmita triste no micro-ondas ("De novo?").
 - Foto de banco com gente trabalhando na lavoura ("Quem corre assim..." e "Até a roça para ao meio-dia"). A aprovada mostra
   o morango no pé, sem ninguém em destaque.
+- Galo ("Vai de carne") e esquilo ("Peguei só um pouquinho").
+- Excesso de bicho. Já há quatro artes (caramelo, gato, mastim e corgi): não crie outras sem ele pedir e poste no máximo uma por mês.
 - Vídeo, por enquanto.
 
 ## Avisos de horário e feriado
