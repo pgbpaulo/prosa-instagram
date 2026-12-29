@@ -39,6 +39,10 @@ O Paulo recusou arte com cara de IA e de panfleto (foto perfeita, chamada, telef
 - Ideias aprovadas: **etiqueta de balança** (`etiqueta`) e **prato de palavras** (`prato_palavras`).
 - Também aprovada: **buffet anotado**. Foto real do buffet, com seta de cobrinha saindo de cada prato até o nome dele.
   Setas verdes e nomes brancos, sem borda; o que não é do buffet fica desfocado. Só escreva nome de prato confirmado.
+- Também aprovada: **situação do dia a dia**. Imagem de algo que todo mundo vive (pia cheia, geladeira vazia, cachorro com
+  fome, gato no fogão) e o Prosa como solução. A imagem pode ser de IA ou de banco, porque não é comida nossa: comida, só a
+  do restaurante. No máximo uma por semana.
+- Artes já aprovadas e sem data ficam em `artes/prontas/`. Só vão para a fila quando o Paulo escolher o dia.
 - Não faça piada com morango. Ideia descartada pelo Paulo.
 
 ## O que muda em cada post
@@ -51,6 +55,7 @@ O Paulo recusou arte com cara de IA e de panfleto (foto perfeita, chamada, telef
 - Prato com cara de IA, cenário escuro e misterioso, foto com muito zoom.
 - Frases com "jeito mineiro" ("uai", "ô trem bão"): soam falsas.
 - Cara de bistrô, de praça de alimentação ou visual muito claro e clean.
+- Marmita triste no micro-ondas ("De novo?").
 - Vídeo, por enquanto.
 
 ## Avisos de horário e feriado
