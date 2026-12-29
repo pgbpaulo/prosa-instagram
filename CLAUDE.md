@@ -94,7 +94,11 @@ De vez em quando (cerca de um em cada quatro posts) saia da receita de propósit
 - Prato que não é instagramável não vira arte (ver "Aceite do post"). Pode ser citado na legenda.
 
 ## Foto de banco
-- Unsplash e Pexels: gratuitas para uso comercial. Baixe pelo navegador do Paulo e anote o fotógrafo em `artes/LEIA-ME.md`.
+- Sem o notebook: ache a foto no Unsplash pela busca da web, abra a página dela com a leitura de páginas, pegue o endereço
+  em `images.unsplash.com` e baixe direto. Só serve a que diz "Unsplash License"; "Unsplash+" é paga.
+- Com o notebook ligado, o navegador do Paulo deixa ver as fotos antes de escolher (Unsplash e Pexels). É melhor para humor,
+  que depende da expressão na foto. As duas licenças são gratuitas para uso comercial.
+- Anote o fotógrafo em `artes/LEIA-ME.md`.
 - Apague marca que apareça. Não use foto em que alguém pareça criança trabalhando.
 - Nunca para comida: comida, só a do restaurante.
 
