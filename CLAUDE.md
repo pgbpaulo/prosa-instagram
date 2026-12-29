@@ -109,10 +109,16 @@ O Paulo não manda lista. Todo dia, na véspera, proponha **um** post para o dia
 2. Domingo e dia fechado não têm post. Não pergunte nada para esses dias.
 3. Mande a imagem com uma pergunta curta: a arte, a hora sugerida e, se houver, um único cuidado. Sem relatório.
 4. Se o post depende de um prato, pergunte na mesma mensagem se ele vai ter amanhã. Nunca suponha o cardápio.
-5. Aprovou: marque `aprovada` no calendário e, se a chave do Instagram já existir, ponha na fila. Sem a chave, ele posta pelo celular.
+5. Aprovou: marque `aprovada` no calendário e ponha na fila como `aprovado`. A chave já existe e o robô está ligado: olha a fila
+   a cada 15 minutos, de segunda a sábado, das 8h às 19h. Confira também se o post anterior saiu (`publicado`) e avise se deu erro.
 6. Recusou: marque `recusada`, anote o motivo em "O que o Paulo já recusou" se for de gosto e ofereça uma troca, só uma.
 7. Não respondeu: não sai. Não cobre; no dia seguinte, pergunte só sobre o próximo.
 8. Mantenha pelo menos uma semana planejada à frente. Varie tipo, fundo e peso do azulejo.
+
+## Chave do Instagram
+- É a chave da Página antiga do Facebook (a que tem a logo), ligada ao @prosamineirabr. Não vence, mas a Meta pode cancelar.
+- Se der erro de acesso, veja se o Paulo ainda administra essa Página e se o Instagram segue ligado a ela.
+- Para testar sem publicar, rode o workflow em `conferir`.
 
 ## Fila
 Um arquivo por post em `fila/`, por exemplo `2027-01-04-segunda.json`:

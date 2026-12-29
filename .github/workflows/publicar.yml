@@ -1,6 +1,6 @@
 name: Publicar no Instagram
 
-# DESLIGADO: por enquanto só roda na mão. Para ligar, com o ok do Paulo, tire o # das duas linhas.
+# LIGADO em 29/12/2026, com o ok do Paulo. Para desligar, ponha # nas linhas de schedule.
 on:
   workflow_dispatch:
     inputs:
@@ -9,8 +9,8 @@ on:
         type: choice
         options: [conferir, publicar]
         default: conferir
-  # schedule:
-  #   - cron: "7,22,37,52 11-22 * * 1-6"   # 8h às 19h de Brasília, segunda a sábado
+  schedule:
+    - cron: "7,22,37,52 11-22 * * 1-6"   # 8h às 19h de Brasília, segunda a sábado
 
 permissions:
   contents: write
