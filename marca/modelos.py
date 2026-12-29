@@ -143,20 +143,20 @@ def _etiqueta(produto, campos, rodape, w=800, h=690):
         b = sorte.choice((3, 3, 5, 8, 11))
         d.rectangle((x * n, 500 * n, min(x + b, w - 44) * n, 610 * n), fill=ESCURO)
         x += b + sorte.choice((4, 5, 8))
-    tx(rodape, 44, 634, w - 88, 26, VINHO)
+    tx(rodape, 44, 630, w - 88, 38, VINHO)
     borda = Image.new("L", e.size)
     ImageDraw.Draw(borda).rounded_rectangle((2, 2, w * n - 3, h * n - 3), 26 * n, fill=255)
     e.putalpha(borda)
     return e
 
 
-def etiqueta(produto, campos, rodape, linhas=(), foto=None, centro=(0.5, 0.5), formato="whatsapp", giro=5, larg=800, y=None, alt_foto=None):
+def etiqueta(produto, campos, rodape, linhas=(), foto=None, centro=(0.5, 0.5), formato="whatsapp", giro=5, larg=800, y=None, alt_foto=None, y_foto=0):
     """Etiqueta de balança colada no fundo vinho, com chamada em `linhas`, ou em cima de uma foto. APROVADO.
     Com foto, a etiqueta não pode tampar a parte mais bonita do prato: ajuste `y` e `alt_foto`."""
     h = ALTURA[formato]
     a = Image.new("RGB", (L, h), VINHO)
     if foto:
-        a.paste(_foto(foto, L, alt_foto or h, centro), (0, 0))
+        a.paste(_foto(foto, L, alt_foto or h, centro), (0, y_foto))
     topo = 78 if formato != "story" else 190
     for s, cor in zip(linhas, (CREME, MEL)):
         topo = texto(a, s, topo, 960, cor, x=60) + 34
