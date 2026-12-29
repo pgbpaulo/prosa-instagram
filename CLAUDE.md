@@ -6,6 +6,19 @@ restaurante nem conversas. A chave do Instagram fica só em Settings > Secrets, 
 ## Regra principal
 Nada é publicado sem o Paulo aprovar aquela arte. Só mude um post para `aprovado` depois do ok dele.
 
+## Aceite do post
+Todo post passa por esta conferência antes de ir para o Paulo. Se não seguir as regras deste arquivo,
+corrija ou recuse, mesmo que o pedido seja dele: diga qual regra falhou e o que fazer. A palavra final é dele.
+
+1. **Vale para todo post:** se a foto não serve (escura, tremida, cortada, com pegador na frente,
+   travessa vazia), peça para tirar outra e explique como. Só retoque com IA o que for luz, fundo ou sujeira.
+2. **Vale só para post de prato:** se o prato não é instagramável, não peça foto nova dele. Peça para
+   criar o post com outro prato e sugira qual, de preferência do mesmo dia.
+   - É instagramável quando dá para reconhecer em um segundo, o ingrediente principal aparece e tem cor
+     e contraste. Prato coberto de molho ou todo bege não é.
+3. **Post que não é de prato** (aviso, marmita, clima, equipe, data comemorativa): a regra 2 não se aplica.
+   Se tiver foto, a regra 1 continua valendo.
+
 ## O que nunca muda
 - Letra Anton, em maiúsculas. Cores: vinho, mel e creme. Fundo de azulejo. Logo do Prosa.
 - Tudo isso está em `marca/estilo.py`. Outra cor só como exceção, e perguntando antes.
@@ -32,12 +45,12 @@ Nada é publicado sem o Paulo aprovar aquela arte. Só mude um post para `aprova
 - Originais no Google Drive, pasta "Prosa Mineira". Não suba originais para cá.
 - IA (Canva) só para retocar a foto real: luz, fundo, tirar pegadores. Não trocar nem inventar comida.
   Compare sempre com a original e avise o que mudou.
-- Prato coberto de molho, todo bege ou difícil de reconhecer não vira arte: vai só na legenda.
+- Prato que não é instagramável não vira arte (ver "Aceite do post"). Pode ser citado na legenda.
 
 ## Rotina de sábado
 1. O Paulo manda de 3 a 4 pratos por dia da semana seguinte.
-2. Responda cada um: pronto, foto nova (com o motivo), sem foto ou só legenda.
-3. Faltando foto boa, sugira outro prato do mesmo dia.
+2. Passe cada um pelo "Aceite do post" e responda: pronto, foto nova (com o motivo), sem foto ou trocar de prato.
+3. A foto nova só sai no dia em que o prato é feito. Enquanto isso, sugira outro prato do mesmo dia.
 4. Varie com posts gerais: marmita, clima (confira a previsão), equipe, avisos.
 5. Mande as artes para aprovar e só então ponha na fila.
 
