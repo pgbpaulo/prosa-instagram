@@ -6,13 +6,14 @@ Só a resposta do Paulo muda para `aprovada`. Sem resposta, não sai.
 | Data | Dia | Hora | Arte | Situação | Condição ou observação |
 |---|---|---|---|---|---|
 | 2026-12-30 | quarta | 10h00 | casal | aprovada | estreia do robô, na fila |
-| 2026-12-30 | quarta | 11h00 | ideia-2-prato (feed) | aprovada | primeiro post do feed, na fila; "pernil" no lugar de "maminha" |
+| 2026-12-30 | quarta | 11h00 | ideia-2-prato (feed) | não publicada | a chave do Instagram foi recusada; remarcado para 04/01 |
 | 2026-12-30 | quarta | 14h30 | aviso-quinta-nosso | aprovada | aviso de 31/12 até às 14h, na fila; às 14h30 para ainda estar no ar no almoço de quinta |
 | 2026-12-31 | quinta | 09h30 | pouquinho | ideia | opcional, dia com aviso; o `aviso-quinta-nosso` já vai pelo robô em 30/12, não repetir |
 | 2026-12-31 | quinta | 15h00 | fechado-mel | aprovada | aviso de fechado 01 e 02/01, na fila |
 | 2027-01-01 | sexta | 15h00 | fechado-sabado | aprovada | dia fechado; aviso pedido pelo Paulo, na fila |
 | 2027-01-02 | sábado | - | - | fechado | |
 | 2027-01-04 | segunda | 10h00 | pia | ideia | volta do feriado |
+| 2027-01-04 | segunda | 11h00 | ideia-2-prato (feed) | aprovada | na fila; só com pernil, farofa, couve e torresmo no buffet |
 | 2027-01-05 | terça | 10h00 | lista-leve | ideia | |
 | 2027-01-06 | quarta | 13h30 | grito | ideia | só de segunda a sexta |
 | 2027-01-07 | quinta | 08h00 | produtor | ideia | era 6h, mas o robô só começa às 8h07 |
