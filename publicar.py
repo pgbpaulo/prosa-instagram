@@ -44,7 +44,7 @@ def api(metodo, caminho, chave, **dados):
         with urllib.request.urlopen(req, timeout=60) as r:
             return json.load(r)
     except urllib.error.HTTPError as e:
-        raise Falha(f"API respondeu {e.code}: {e.read().decode(errors='replace')[:400]}") from None
+        raise Falha(f"API respondeu {e.code}: {e.read().decode(errors='replace').replace(chave, '***')[:400]}") from None
     except urllib.error.URLError as e:
         raise Falha(f"sem conexão com a API: {e.reason}") from None
 
@@ -108,8 +108,11 @@ def conta(chave):
         try:
             pagina = api("GET", "me", chave, fields="instagram_business_account{id,username}")
             lista = [pagina["instagram_business_account"]] if pagina.get("instagram_business_account") else []
-        except Falha:
+            if not lista:
+                print("A chave respondeu, mas sem Instagram ligado à Página.")
+        except Falha as e:
             lista = []
+            print(f"Primeira consulta à Meta falhou: {e}")
         if not lista:
             lista = api("GET", "me/assigned_instagram_accounts", chave, fields="id,username").get("data", [])
         contas = {c.get("username"): c.get("id") for c in lista}
