@@ -12,6 +12,8 @@
 - `prato-salada-repolho`, `prato-medalhao`, `prato-saladas`: só em dia que tenha o prato. Confirmar com o Paulo.
 - `feijoada-terca` (terça) e `file-sabado` (filé mignon, sábado): confirmar o prato e o ok do Paulo na arte.
 - `marmitas-teste`: foi só teste. Não usar sem ele pedir.
+- `video-salada-*`: peças do vídeo do buffet de saladas (11 s, Reels ou story), feito a pedido do Paulo. Falta o ok final dele.
+  Refaz com `artes/codigo/video-salada.py`. O robô não publica vídeo: vai pelo celular, com a música do Instagram.
 
 ## Quando usar as prontas
 - `aviso-quinta-nosso` (abertos na quinta, 31/12, até às 14h), `fechado-mel` ou `fechado-azul` (fechados 01/01 e 02/01, voltam 04/01)
