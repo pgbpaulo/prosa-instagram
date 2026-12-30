@@ -14,7 +14,7 @@ Só a resposta do Paulo muda para `aprovada`. Sem resposta, não sai.
 | 2027-01-02 | sábado | - | - | fechado | |
 | 2027-01-04 | segunda | 10h00 | pia | ideia | volta do feriado |
 | 2027-01-04 | segunda | 11h00 | ideia-2-prato (feed) | aprovada | na fila; só com pernil, farofa, couve e torresmo no buffet |
-| 2027-01-05 | terça | 10h00 | lista-leve | ideia | |
+| 2027-01-05 | terça | 10h30 | vídeo do buffet de saladas (Reels) | aprovada | o Paulo posta pelo celular; o robô não publica vídeo, não pôr na fila. Voz do ElevenLabs: só postar se gerada em plano pago |
 | 2027-01-06 | quarta | 13h30 | grito | ideia | só de segunda a sexta |
 | 2027-01-07 | quinta | 08h00 | produtor | ideia | era 6h, mas o robô só começa às 8h07 |
 | 2027-01-08 | sexta | 10h00 | sexta | ideia | só se tiver picanha; senão, usar fome |
@@ -25,3 +25,4 @@ Só a resposta do Paulo muda para `aprovada`. Sem resposta, não sai.
 | 2027-01-14 | quinta | 10h00 | propaganda-buffet-story | ideia | |
 | 2027-01-15 | sexta | 10h00 | fome | ideia | trocar se já saiu no dia 8 |
 | 2027-01-16 | sábado | 10h00 | termometro | ideia | só com calor; senão, criar outra |
+| 2027-01-18 | segunda | 10h00 | lista-leve | ideia | saiu do dia 5 para dar lugar ao vídeo |

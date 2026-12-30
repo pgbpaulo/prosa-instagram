@@ -78,7 +78,8 @@ De vez em quando (cerca de um em cada quatro posts) saia da receita de propósit
   o morango no pé, sem ninguém em destaque.
 - Galo ("Vai de carne") e esquilo ("Peguei só um pouquinho").
 - Excesso de bicho. Já há quatro artes (caramelo, gato, mastim e corgi): não crie outras sem ele pedir e poste no máximo uma por mês.
-- Vídeo, por enquanto.
+- Vídeo com voz de IA robótica. Vídeo em si está liberado: ele gostou do buffet de saladas (cortes rápidos, frases na letra da marca,
+  azulejo se mexendo no fim, narração natural e música). Só crie outro quando ele pedir.
 
 ## Avisos de horário e feriado
 - O maior elemento é o dia. A informação principal vem primeiro; felicitação vai pequena, no fim.
