@@ -14,7 +14,7 @@ CORTES = [(0, 1.6, 10.9), (1.6, 2.8, 13.75), (2.8, 3.8, 16.1), (3.8, 4.9, .3), (
 F1, F2, F2F, TF, HR, DUR = (2.35, 7.15, 9.2, 8.35, 1.5, 12.0) if VOZ else (2.8, 5.6, 8.5, 7.7, 1.0, 11.0)
 if VOZ: CORTES = [(0, 1.35, 10.9), (1.35, 2.35, 13.75), (2.35, 3.3, 16.1), (3.3, 5.15, .2), (5.15, 6.0, 15.3), (6.0, 7.2, 6.1), (7.2, 9.2, 9.2)]
 # trechos da narração (início, fim no áudio, início no vídeo)
-FALAS = [(.03, 1.9, .15), (2.15, 6.45, 2.3), (6.68, 7.1, 6.6), (7.42, 8.95, 7.2), (9.19, 11.44, 8.95)]
+FALAS = [(0.05, 1.8, 0.15), (2.15, 6.6, 2.25), (6.66, 7.33, 6.52), (7.34, 8.9, 7.2), (9.16, 11.23, 8.93)]
 FILTRO = ',zscale=tin=arib-std-b67:pin=bt2020:min=bt2020nc:t=linear:npl=300,format=gbrpf32le,zscale=p=bt709,tonemap=mobius:desat=0,zscale=t=bt709:m=bt709:r=full,format=yuv444p,eq=saturation=0.94'
 cl = lambda t: max(0., min(1., t))
 out3 = lambda t: 1 - (1 - cl(t)) ** 3
