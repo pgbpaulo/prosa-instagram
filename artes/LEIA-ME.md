@@ -14,7 +14,8 @@
 - `marmitas-teste`: foi só teste. Não usar sem ele pedir.
 
 ## Quando usar as prontas
-- `aviso-quinta-nosso` (abertos na quinta, 31/12, até às 14h) e `fechado-mel` ou `fechado-azul` (fechados 01/01 e 02/01, voltam 04/01):
+- `aviso-quinta-nosso` (abertos na quinta, 31/12, até às 14h), `fechado-mel` ou `fechado-azul` (fechados 01/01 e 02/01, voltam 04/01)
+  e `fechado-sabado` (fechados no sábado, 02/01, voltam 04/01; para a sexta, 01/01):
   servem só para esta virada de ano. Perguntar antes se o Paulo já postou pelo celular.
 - `sexta`: só na sexta, e com picanha no buffet. `falta-um-minuto` e `cachorro`: às 10h59 (não na mesma semana).
 - `calor` e `termometro`: só com previsão de calor. `produtor`: cedo, às 8h (o robô não publica antes de 8h07).
