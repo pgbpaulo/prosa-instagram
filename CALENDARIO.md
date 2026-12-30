@@ -7,10 +7,10 @@ Só a resposta do Paulo muda para `aprovada`. Sem resposta, não sai.
 |---|---|---|---|---|---|
 | 2026-12-30 | quarta | 10h00 | casal | aprovada | estreia do robô, na fila |
 | 2026-12-30 | quarta | 11h00 | ideia-2-prato (feed) | não publicada | a chave do Instagram foi recusada; remarcado para 04/01 |
-| 2026-12-30 | quarta | 14h30 | aviso-quinta-nosso | aprovada | aviso de 31/12 até às 14h, na fila; às 14h30 para ainda estar no ar no almoço de quinta |
-| 2026-12-31 | quinta | 09h30 | pouquinho | ideia | opcional, dia com aviso; o `aviso-quinta-nosso` já vai pelo robô em 30/12, não repetir |
-| 2026-12-31 | quinta | 15h00 | fechado-mel | aprovada | aviso de fechado 01 e 02/01, na fila |
-| 2027-01-01 | sexta | 15h00 | fechado-sabado | aprovada | dia fechado; aviso pedido pelo Paulo, na fila |
+| 2026-12-30 | quarta | 14h30 | aviso-quinta-nosso | aprovada | Paulo publica pelo celular; fora da fila do robô, não propor de novo |
+| 2026-12-31 | quinta | 09h30 | pouquinho | ideia | opcional, dia com aviso; o `aviso-quinta-nosso` o Paulo publica pelo celular |
+| 2026-12-31 | quinta | 15h00 | fechado-mel | aprovada | Paulo publica pelo celular; fora da fila do robô, não propor de novo |
+| 2027-01-01 | sexta | 15h00 | fechado-sabado | aprovada | Paulo publica pelo celular; fora da fila do robô, não propor de novo |
 | 2027-01-02 | sábado | - | - | fechado | |
 | 2027-01-04 | segunda | 10h00 | pia | ideia | volta do feriado |
 | 2027-01-04 | segunda | 11h00 | ideia-2-prato (feed) | aprovada | na fila; só com pernil, farofa, couve e torresmo no buffet |
