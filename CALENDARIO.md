@@ -13,7 +13,7 @@ Só a resposta do Paulo muda para `aprovada`. Sem resposta, não sai.
 | 2027-01-04 | segunda | 10h00 | pia | ideia | volta do feriado |
 | 2027-01-05 | terça | 10h00 | lista-leve | ideia | |
 | 2027-01-06 | quarta | 13h30 | grito | ideia | só de segunda a sexta |
-| 2027-01-07 | quinta | 06h00 | produtor | ideia | |
+| 2027-01-07 | quinta | 08h00 | produtor | ideia | era 6h, mas o robô só começa às 8h07 |
 | 2027-01-08 | sexta | 10h00 | sexta | ideia | só se tiver picanha; senão, usar fome |
 | 2027-01-09 | sábado | 10h00 | gato | ideia | único bicho do mês |
 | 2027-01-11 | segunda | 10h30 | bateria | ideia | |

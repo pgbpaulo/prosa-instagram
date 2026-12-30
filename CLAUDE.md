@@ -113,7 +113,10 @@ O Paulo não manda lista. Todo dia, na véspera, proponha **um** post para o dia
    a cada 15 minutos, de segunda a sábado, das 8h às 19h. Confira também se o post anterior saiu (`publicado`) e avise se deu erro.
 6. Recusou: marque `recusada`, anote o motivo em "O que o Paulo já recusou" se for de gosto e ofereça uma troca, só uma.
 7. Não respondeu: não sai. Não cobre; no dia seguinte, pergunte só sobre o próximo.
-8. Mantenha pelo menos uma semana planejada à frente. Varie tipo, fundo e peso do azulejo.
+8. Aviso de horário ou feriado não conta no limite de um: proponha todos os avisos do dia na mesma mensagem, cada um com sua hora.
+   Em dia com aviso, a arte comum é opcional.
+9. Marque hora só entre 8h e 19h. Antes disso o robô não roda, e o que passa de 2 horas de atraso é descartado.
+10. Mantenha pelo menos uma semana planejada à frente. Varie tipo, fundo e peso do azulejo.
 
 ## Chave do Instagram
 - É a chave da Página antiga do Facebook (a que tem a logo), ligada ao @prosamineirabr. Não vence, mas a Meta pode cancelar.

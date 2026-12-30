@@ -17,7 +17,7 @@
 - `aviso-quinta-nosso` (abertos na quinta, 31/12, até às 14h) e `fechado-mel` ou `fechado-azul` (fechados 01/01 e 02/01, voltam 04/01):
   servem só para esta virada de ano. Perguntar antes se o Paulo já postou pelo celular.
 - `sexta`: só na sexta, e com picanha no buffet. `falta-um-minuto` e `cachorro`: às 10h59 (não na mesma semana).
-- `calor` e `termometro`: só com previsão de calor. `produtor`: cedo, perto das 6h.
+- `calor` e `termometro`: só com previsão de calor. `produtor`: cedo, às 8h (o robô não publica antes de 8h07).
 - `produtor-cheia` ("Caixa cheia, prato cheio"): manhã, perto das 10h. Não na mesma semana de `produtor`.
   Foto de Hailey Tong, no Unsplash (licença gratuita).
 - `reuniao` (mastim de óculos): terça ou quarta, 10h30. Foto de Ben Moreland, Unsplash.
