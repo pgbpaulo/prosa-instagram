@@ -4,11 +4,17 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'
 import marca.estilo as E
 from marca.estilo import *
 cairo = E.cairo
-W, H, FPS, DUR = 1080, 1920, 30, 11.0
+W, H, FPS = 1080, 1920, 30
+VOZ = os.environ.get('VOZ')  # arquivo da narração; muda os cortes para acompanhar a fala
 P = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'pendentes', 'video-salada-')
 ORIG, SAIDA = sys.argv[1:3]
 CORTES = [(0, 1.6, 10.9), (1.6, 2.8, 13.75), (2.8, 3.8, 16.1), (3.8, 4.9, .3), (4.9, 5.6, 15.25), (5.6, 6.5, 6.3), (6.5, 8.5, 9.2)]
 # O iPhone grava em HDR (HLG); sem converter, a comida fica apagada
+# fim da 1a frase, início e fim da 2a, início da tela final, atraso do horário, duração
+F1, F2, F2F, TF, HR, DUR = (2.35, 7.15, 9.2, 8.35, 1.5, 12.0) if VOZ else (2.8, 5.6, 8.5, 7.7, 1.0, 11.0)
+if VOZ: CORTES = [(0, 1.35, 10.9), (1.35, 2.35, 13.75), (2.35, 3.3, 16.1), (3.3, 5.15, .2), (5.15, 6.0, 15.3), (6.0, 7.2, 6.1), (7.2, 9.2, 9.2)]
+# trechos da narração (início, fim no áudio, início no vídeo)
+FALAS = [(.03, 1.9, .15), (2.15, 6.45, 2.3), (6.68, 7.1, 6.6), (7.42, 8.95, 7.2), (9.19, 11.44, 8.95)]
 FILTRO = ',zscale=tin=arib-std-b67:pin=bt2020:min=bt2020nc:t=linear:npl=300,format=gbrpf32le,zscale=p=bt709,tonemap=mobius:desat=0,zscale=t=bt709:m=bt709:r=full,format=yuv444p,eq=saturation=0.94'
 cl = lambda t: max(0., min(1., t))
 out3 = lambda t: 1 - (1 - cl(t)) ** 3
@@ -58,20 +64,20 @@ yy, xx = np.mgrid[0:760, 0:W].astype(np.float32); raio = np.sqrt(((xx - W / 2) /
 halo = np.interp(raio, [0, .55, 1], [.72, .5, 0]).astype(np.float32)[..., None]
 
 def quadro(a, t):
-    if t < 2.8:
-        o = 1 - out3((t - 2.6) / .2); A, B = out3((t + .2) / .3), out3((t - .55) / .3); sombra(a, o)
+    if t < F1:
+        o = 1 - out3((t - F1 + .2) / .2); A, B = out3((t + .2) / .3), out3((t - .55) / .3); sombra(a, o)
         cola(a, png['a1'], 70, 1190 + (1 - A) * 40, A * o); cola(a, png['a2'], 70, 1350 + (1 - B) * 50, B * o)
-    if 5.6 <= t < 8.5:
-        s = t - 5.6; A, B = out3(s / .25), out3((s - .45) / .3); sombra(a, A)
+    if F2 <= t < F2F:
+        s = t - F2; A, B = out3(s / .25), out3((s - .45) / .3); sombra(a, A)
         cola(a, png['b1'], 70, 1170 + (1 - A) * 40, A); cola(a, png['b2'], 70, 1380 + (1 - B) * 50, B)
-    if t >= 7.7:
-        s = t - 7.7; azulejos(a, s); o = cl((s - .65) / .15)
+    if t >= TF:
+        s = t - TF; azulejos(a, s); o = cl((s - .65) / .15)
         if o > 0:
             r = a[560:1320]; r[:] = r * (1 - halo * o) + np.float32((20, 66, 34)) * halo * o
-            z = back((s - .65) / .4); im = png['logo']
+            z = back((s - .65) / .4); z = max(z, .05); im = png['logo']
             if abs(z - 1) > 1e-4: im = im.resize((round(760 * z), round(329 * z)), Image.LANCZOS)
             cola(a, im, W // 2 - im.width // 2, 690 + (329 - im.height) / 2, o)
-        h = out3((s - 1) / .3); cola(a, png['hora'], 208, 1120 + (1 - h) * 40, h)
+        h = out3((s - HR) / .3); cola(a, png['hora'], 208, 1120 + (1 - h) * 40, h)
     return np.clip(a + .5, 0, 255).astype(np.uint8)
 
 def origem(ini, dur):
@@ -99,4 +105,9 @@ else:
             atual = c; p = origem(c[2], c[1] - c[0]) if c else None
         f = le(p, f) if p else np.zeros((H, W, 3), np.uint8)
         enc.stdin.write(quadro(f.astype(np.float32), t).tobytes())
-    enc.stdin.close(); sys.exit(enc.wait())
+    enc.stdin.close(); r = enc.wait()
+    if VOZ and not r:
+        fl = ';'.join(f'[1:a]atrim={a}:{b},asetpts=PTS-STARTPTS,afade=t=in:d=0.015,afade=t=out:st={b-a-.05:.3f}:d=0.05,adelay={round(c*1000)}:all=1[v{i}]' for i, (a, b, c) in enumerate(FALAS))
+        fl += ';' + ''.join(f'[v{i}]' for i in range(len(FALAS))) + f'amix={len(FALAS)}:normalize=0,highpass=f=80,acompressor=threshold=-22dB:ratio=2.5:attack=8:release=120:makeup=2,loudnorm=I=-15:TP=-1.5,aresample=48000,apad,atrim=0:{DUR},pan=stereo|c0=c0|c1=c0[a]'
+        r = subprocess.call(['ffmpeg', '-v', 'error', '-y', '-i', SAIDA, '-i', VOZ, '-filter_complex', fl, '-map', '0:v', '-map', '[a]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', SAIDA + '.tmp.mp4']); os.replace(SAIDA + '.tmp.mp4', SAIDA)
+    sys.exit(r)
