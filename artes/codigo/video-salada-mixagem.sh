@@ -1,0 +1,2 @@
+# voz na frente; a música abaixa sozinha quando ela fala
+ffmpeg -v error -y -i video-buffet-saladas-narrado.mp4 -i voz/musica.wav -filter_complex "[0:a]asplit=2[v][k];[1:a]highpass=f=60,equalizer=f=2200:t=q:w=1.0:g=-4,loudnorm=I=-22:TP=-3:LRA=11,aresample=48000[m];[m][k]sidechaincompress=threshold=0.1:ratio=1.6:attack=40:release=450:knee=4[md];[v][md]amix=2:normalize=0,alimiter=limit=0.84:level=false,atrim=0:12[a]" -map 0:v -map "[a]" -c:v copy -c:a aac -b:a 192k -movflags +faststart video-buffet-saladas-narrado-musica.mp4
