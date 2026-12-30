@@ -1,4 +1,5 @@
 import json
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -114,6 +115,94 @@ class Testes(unittest.TestCase):
         self.post()
         self.assertEqual(p.main("conferir", AGORA), 0)
         self.assertEqual(self.enviados(), [])
+
+
+    # Teste diário da chave (chave.json)
+
+    def chave(self):
+        return json.loads((self.r / "chave.json").read_text())
+
+    def pushes(self):
+        return self.gits.count(("push",))
+
+    def rodar_com(self, falha, agora=AGORA):
+        with mock.patch.object(p, "conta", side_effect=falha, return_value="1") as c:
+            p.main("publicar", agora)
+        return c.call_count
+
+    def test_chave_primeira_do_dia_valida(self):
+        self.assertEqual(p.main("publicar", AGORA), 0)
+        self.assertEqual(self.chave(), {"testada_em": "2027-01-04T10:00:00-03:00", "valida": True, "motivo": ""})
+        self.assertEqual((self.pushes(), self.enviados()), (1, []))
+
+    def test_chave_valida_nao_testa_de_novo_no_dia(self):
+        self.assertEqual(self.rodar_com(None), 1)
+        # 23h de Brasília já é dia 5 em UTC, mas ainda é o mesmo dia aqui
+        self.assertEqual(self.rodar_com(None, AGORA + timedelta(hours=13)), 0)
+        self.assertEqual(self.pushes(), 1)
+        self.assertEqual(self.rodar_com(None, AGORA + timedelta(days=1)), 1)
+        self.assertEqual(self.pushes(), 2)
+
+    def test_chave_invalida_grava_so_quando_muda(self):
+        recusa = p.Falha('API respondeu 400: {"error":{"message":"SEGREDO da conta","type":"OAuthException","code":190}}')
+        for i in range(3):
+            self.assertEqual(self.rodar_com(recusa, AGORA + timedelta(minutes=15 * i)), 1)
+        self.assertEqual(self.pushes(), 1)
+        self.assertEqual((self.chave()["valida"], self.chave()["motivo"]), (False, "chave recusada pela Meta (código 190)"))
+        self.assertNotIn("SEGREDO", (self.r / "chave.json").read_text())
+        self.rodar_com(None, AGORA + timedelta(hours=1))
+        self.assertEqual((self.chave()["valida"], self.chave()["motivo"], self.pushes()), (True, "", 2))
+        self.assertEqual(self.rodar_com(None, AGORA + timedelta(hours=2)), 0)
+
+    def test_chave_falha_de_conexao(self):
+        for erro in (p.Falha("sem conexão com a API: x"), TimeoutError("x"), p.Falha("API respondeu 503: fora"),
+                     p.Falha('API respondeu 400: {"error":{"code":4}}')):
+            with self.subTest(erro):
+                (self.r / "chave.json").unlink(missing_ok=True)
+                self.rodar_com(erro)
+                self.assertFalse(self.chave()["valida"])
+                self.assertTrue(self.chave()["motivo"].startswith("falha de conexão"))
+
+    def test_chave_arquivo_estragado(self):
+        (self.r / "chave.json").write_text("[]")
+        p.main("publicar", AGORA)
+        self.assertTrue(self.chave()["valida"])
+
+    def test_chave_nao_atrapalha_publicacao(self):
+        self.post()
+        with mock.patch.object(p, "testar_chave", side_effect=AssertionError) as t:
+            with mock.patch.object(p, "enviar", side_effect=lambda *a, **k: self.assertFalse(t.called) or "m"):
+                with self.assertRaises(AssertionError):
+                    p.main("publicar", AGORA)
+        self.assertEqual(self.ler()["situacao"], "publicado")
+
+    def test_chave_erro_ao_gravar_nao_derruba(self):
+        real = p.gravar
+
+        def gravar(caminho, *a):
+            if caminho.name == "chave.json":
+                raise subprocess.CalledProcessError(1, "git")
+            real(caminho, *a)
+
+        self.post()
+        with mock.patch.object(p, "gravar", gravar):
+            self.assertEqual(p.main("publicar", AGORA), 0)
+            n = len(self.enviados())
+            self.assertEqual(p.main("publicar", AGORA), 0)
+        self.assertEqual((self.ler()["situacao"], len(self.enviados())), ("publicado", n))
+
+    def test_chave_nao_testa_se_o_git_falhou_na_fila(self):
+        self.post()
+        with mock.patch.object(p, "gravar", side_effect=subprocess.CalledProcessError(1, "git")), \
+                mock.patch.object(p, "testar_chave") as t, self.assertRaises(subprocess.CalledProcessError):
+            p.main("publicar", AGORA)
+        t.assert_not_called()
+        self.assertEqual(self.enviados(), [])
+
+    def test_chave_conferir_nao_grava(self):
+        p.main("conferir", AGORA)
+        self.assertFalse((self.r / "chave.json").exists())
+        self.assertEqual(self.pushes(), 0)
 
 
 if __name__ == "__main__":

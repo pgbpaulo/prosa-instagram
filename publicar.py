@@ -1,13 +1,14 @@
 """Publica no Instagram os posts aprovados da pasta fila/.
 
 python publicar.py conferir   -> valida a fila e, se houver chave, a conta. Não publica.
-python publicar.py publicar   -> publica o que está aprovado e na hora.
+python publicar.py publicar   -> publica o que está aprovado e na hora. Uma vez por dia, testa a chave (chave.json).
 
 Antes de publicar, o post é marcado como "publicando" e isso é gravado no GitHub. Se algo
 cair no meio, ele NÃO é repetido sozinho: melhor um post a menos do que um post duplicado.
 """
 import json
 import os
+import re
 import subprocess
 import sys
 import time
@@ -24,6 +25,9 @@ API_UNIFICADO = "https://graph.facebook.com/v26.0"
 API_INSTAGRAM = "https://graph.instagram.com/v25.0"
 CONTA = "prosamineirabr"
 ATRASO_MAXIMO = timedelta(hours=2)
+BRASILIA = timezone(timedelta(hours=-3))
+# Códigos em que a Meta está fora do ar ou limitando o uso: não dizem nada sobre a chave.
+META_OCUPADA = {1, 2, 4, 17, 32, 341, 613}
 SITUACOES = {"rascunho", "aprovado", "publicando", "publicado", "atrasado", "erro"}
 
 
@@ -142,8 +146,67 @@ def enviar(post, chave, ig, url, pausa=60):
     raise Falha("o Instagram não terminou de processar a imagem em 5 minutos")
 
 
+def motivo_da_falha(erro):
+    """Frase curta e segura para o repositório público: nunca leva a chave nem o texto da Meta."""
+    texto = str(erro)
+    http = re.match(r"API respondeu (\d+)", texto)
+    if http:
+        codigo = re.search(r'"code":\s*(\d+)', texto)
+        qual = f"código {codigo[1]}" if codigo else f"HTTP {http[1]}"
+        if int(http[1]) >= 500 or (codigo and int(codigo[1]) in META_OCUPADA):
+            return f"falha de conexão: a Meta não atendeu ({qual}); não indica problema na chave"
+        return f"chave recusada pela Meta ({qual})"
+    if isinstance(erro, Falha) and texto.startswith("a chave dá acesso"):
+        return f"a chave funciona, mas não chega ao @{CONTA}"
+    return "falha de conexão: não consegui falar com a Meta; não indica problema na chave"
+
+
+def testar_chave(agora):
+    """Testa a chave na primeira rodada do dia e anota em chave.json. Não publica e nunca derruba a rodada."""
+    try:
+        arquivo, hoje = RAIZ / "chave.json", agora.astimezone(BRASILIA)
+        try:
+            antes = json.loads(arquivo.read_text("utf-8"))
+            if datetime.fromisoformat(antes["testada_em"]).astimezone(BRASILIA).date() != hoje.date():
+                antes = {}
+        except (OSError, ValueError, KeyError, TypeError):
+            antes = {}
+        if antes.get("valida") is True:
+            return
+        chave, motivo = os.environ.get("IG_TOKEN", ""), ""
+        if not chave:
+            motivo = "falta a chave IG_TOKEN no GitHub"
+        else:
+            try:
+                conta(chave)
+            except Exception as e:
+                motivo = motivo_da_falha(e)
+        agora_ficou = {"valida": not motivo, "motivo": motivo}
+        print(f"Teste da chave: {motivo or 'válida'}.")
+        if antes and {k: antes.get(k) for k in agora_ficou} == agora_ficou:
+            return
+        gravar(arquivo, {"testada_em": hoje.isoformat(timespec="seconds")} | agora_ficou,
+               f"Teste da chave: {'válida' if not motivo else 'com problema'}")
+    except Exception as e:
+        print(f"Não consegui anotar o teste da chave ({type(e).__name__}). Tento na próxima rodada.")
+
+
 def main(modo, agora=None):
     agora = agora or datetime.now(timezone.utc)
+    if modo != "publicar":
+        return rodar(modo, agora)
+    # O teste vem sempre depois da fila, para não atrapalhar um post. Se o git falhar no meio da fila,
+    # não há teste: um novo envio poderia levar junto uma marca "publicando" que não chegou ao GitHub.
+    try:
+        saida = rodar(modo, agora)
+    except Falha:
+        testar_chave(agora)
+        raise
+    testar_chave(agora)
+    return saida
+
+
+def rodar(modo, agora):
     chave = os.environ.get("IG_TOKEN", "")
     fila, ruim = ler_fila(), False
     for p, post in fila:
