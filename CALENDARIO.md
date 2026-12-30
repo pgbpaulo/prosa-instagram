@@ -7,7 +7,8 @@ Só a resposta do Paulo muda para `aprovada`. Sem resposta, não sai.
 |---|---|---|---|---|---|
 | 2026-12-30 | quarta | 10h00 | casal | aprovada | estreia do robô, na fila |
 | 2026-12-30 | quarta | 11h00 | ideia-2-prato (feed) | aprovada | primeiro post do feed, na fila; "pernil" no lugar de "maminha" |
-| 2026-12-31 | quinta | 09h30 | pouquinho | ideia | opcional, dia com aviso; o `aviso-quinta-nosso` o Paulo posta ele mesmo em 30/12, não vai para a fila |
+| 2026-12-30 | quarta | 14h30 | aviso-quinta-nosso | aprovada | aviso de 31/12 até às 14h, na fila; às 14h30 para ainda estar no ar no almoço de quinta |
+| 2026-12-31 | quinta | 09h30 | pouquinho | ideia | opcional, dia com aviso; o `aviso-quinta-nosso` já vai pelo robô em 30/12, não repetir |
 | 2026-12-31 | quinta | 15h00 | fechado-mel | aprovada | aviso de fechado 01 e 02/01, na fila |
 | 2027-01-01 | sexta | - | - | fechado | |
 | 2027-01-02 | sábado | - | - | fechado | |
