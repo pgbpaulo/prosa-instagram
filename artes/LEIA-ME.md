@@ -22,7 +22,7 @@ As outras já foram corrigidas no rodapé, com `codigo/sem-quilo.py` ou pelo có
 - `feijoada-terca` (terça) e `file-sabado` (filé mignon, sábado): confirmar o prato e o ok do Paulo na arte.
 - `marmitas-teste`: foi só teste. Não usar sem ele pedir.
 - `video-salada-*`: peças do vídeo do buffet de saladas (11 s, Reels ou story), aprovado pelo Paulo em 30/12/2026, com narração e música.
-  Refaz com `artes/codigo/video-salada.py`. O robô não publica vídeo: vai pelo celular.
+  Refaz com `artes/codigo/video-salada.py`. O robô já publica vídeo (ver "Fila" no CLAUDE.md), mas este ainda não está na fila.
 
 ## Quando usar as prontas
 - `lista-ultimo-dia` ("Risque o almoço da lista!"): só serve para 31/12/2026.
