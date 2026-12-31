@@ -6,7 +6,7 @@ Só a resposta do Paulo muda para `aprovada`. Sem resposta, não sai.
 | Data | Dia | Hora | Arte | Situação | Condição ou observação |
 |---|---|---|---|---|---|
 | 2026-12-30 | quarta | 10h00 | casal | aprovada | estreia do robô, na fila |
-| 2026-12-30 | quarta | 11h00 | ideia-2-prato (feed) | não publicada | a chave do Instagram foi recusada; remarcado para 04/01 |
+| 2026-12-30 | quarta | 11h00 | ideia-2-prato (feed) | não publicada | a chave do Instagram foi recusada; passou para 05/01, como story |
 | 2026-12-30 | quarta | 14h30 | aviso-quinta-nosso | aprovada | Paulo publica pelo celular; fora da fila do robô, não propor de novo |
 | 2026-12-31 | quinta | 09h30 | lista-ultimo-dia | aprovada | na fila do robô; feita a pedido do Paulo, só serve para este dia |
 | 2026-12-31 | quinta | 10h30 | fome | cancelada | o Paulo cancelou para não poluir o story no dia do aviso de fechamento. Arte aprovada e pronta, sem data |
@@ -16,7 +16,7 @@ Só a resposta do Paulo muda para `aprovada`. Sem resposta, não sai.
 | 2027-01-02 | sábado | - | - | fechado | |
 | 2027-01-04 | segunda | 10h00 | vídeo "Acabou o feriado" (Reels) | aprovada | na fila do robô; sai com o aviso de IA por causa da voz |
 | 2027-01-04 | segunda | 10h00 | vídeo "Acabou o feriado" (Stories) | aprovada | na fila do robô; sai com o aviso de IA por causa da voz |
-| 2027-01-04 | segunda | 11h00 | ideia-2-prato (feed) | aprovada | na fila; só com pernil, farofa, couve e torresmo no buffet |
+| 2027-01-05 | terça | 10h00 | ideia-2-prato (story) | proposta | saiu de 04/01 a pedido do Paulo; fora da fila até ele aprovar a versão para story; só com pernil, farofa, couve e torresmo no buffet |
 | 2027-01-05 | terça | 10h30 | vídeo do buffet de saladas (Reels) | aprovada | o Paulo posta pelo celular; o robô não publica vídeo, não pôr na fila. Voz do ElevenLabs: só postar se gerada em plano pago |
 | 2027-01-06 | quarta | 13h30 | grito | ideia | só de segunda a sexta |
 | 2027-01-07 | quinta | 08h00 | produtor | ideia | era 6h, mas o robô só começa às 8h07 |
