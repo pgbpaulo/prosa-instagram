@@ -43,3 +43,5 @@ As outras já foram corrigidas no rodapé, com `codigo/sem-quilo.py` ou pelo có
 - `*-leve` é a mesma arte com o grafismo solto. Use uma das duas, nunca as duas.
 - `pouquinho`: aprovada e sem data. O Paulo não quis para 31/12.
 - `ideia-1`, `ideia-2` e `propaganda-buffet-feed` têm 1080x1350: vão para o feed ou WhatsApp, não para story.
+- `ideia-2-prato-story`: o prato de palavras em 1080x1920, aprovado pelo Paulo em 31/12/2026. Só em dia com pernil, farofa, couve e
+  torresmo. Código em `codigo/prato-story.py`.

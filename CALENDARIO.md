@@ -16,8 +16,7 @@ Só a resposta do Paulo muda para `aprovada`. Sem resposta, não sai.
 | 2027-01-02 | sábado | - | - | fechado | |
 | 2027-01-04 | segunda | 10h00 | vídeo "Acabou o feriado" (Reels) | aprovada | na fila do robô; sai com o aviso de IA por causa da voz |
 | 2027-01-04 | segunda | 10h00 | vídeo "Acabou o feriado" (Stories) | aprovada | na fila do robô; sai com o aviso de IA por causa da voz |
-| 2027-01-05 | terça | 10h00 | ideia-2-prato (story) | proposta | saiu de 04/01 a pedido do Paulo; fora da fila até ele aprovar a versão para story; só com pernil, farofa, couve e torresmo no buffet |
-| 2027-01-05 | terça | 10h30 | vídeo do buffet de saladas (Reels) | aprovada | o Paulo posta pelo celular; o robô não publica vídeo, não pôr na fila. Voz do ElevenLabs: só postar se gerada em plano pago |
+| 2027-01-05 | terça | 10h00 | ideia-2-prato-story | aprovada | na fila do robô; saiu de 04/01 a pedido do Paulo, que confirmou pernil, farofa, couve e torresmo |
 | 2027-01-06 | quarta | 13h30 | grito | ideia | só de segunda a sexta |
 | 2027-01-07 | quinta | 08h00 | produtor | ideia | era 6h, mas o robô só começa às 8h07 |
 | 2027-01-08 | sexta | 10h00 | sexta | ideia | só se tiver picanha; senão, usar outra, a escolher |
@@ -29,4 +28,5 @@ Só a resposta do Paulo muda para `aprovada`. Sem resposta, não sai.
 | 2027-01-15 | sexta | 10h00 | a definir | ideia | sem arte; escolher |
 | 2027-01-16 | sábado | 10h00 | termometro | ideia | só com calor; senão, criar outra |
 | 2027-01-18 | segunda | 10h00 | lista-leve | ideia | saiu do dia 5 para dar lugar ao vídeo |
-| sem data | segunda | - | pia | ideia | saiu de 04/01, que já tem o vídeo e o prato; escolher outra segunda |
+| sem data | - | - | vídeo do buffet de saladas (Reels) | ideia | saiu de 05/01, que ficou com o prato; o Paulo ainda vai decidir. Não pôr na fila. Falta trocar a voz pela gerada em plano pago |
+| sem data | segunda | - | pia | ideia | saiu de 04/01, que já tem o vídeo; escolher outra segunda |
