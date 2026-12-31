@@ -9,8 +9,8 @@ Só a resposta do Paulo muda para `aprovada`. Sem resposta, não sai.
 | 2026-12-30 | quarta | 11h00 | ideia-2-prato (feed) | não publicada | a chave do Instagram foi recusada; remarcado para 04/01 |
 | 2026-12-30 | quarta | 14h30 | aviso-quinta-nosso | aprovada | Paulo publica pelo celular; fora da fila do robô, não propor de novo |
 | 2026-12-31 | quinta | 10h30 | fome | cancelada | o Paulo cancelou para não poluir o story no dia do aviso de fechamento. Arte aprovada e pronta, sem data |
-| 2026-12-31 | quinta | 15h00 | fechado-mel | aprovada | na fila do robô; o Paulo mudou de ideia em 31/12 e o robô publica |
-| 2027-01-01 | sexta | 15h00 | fechado-sabado-vinho | proposta | o Paulo pediu outras cores, para não passar por repetida; falta o ok dele na arte nova |
+| 2026-12-31 | quinta | 14h00 | fechado-mel | aprovada | na fila do robô; o Paulo mudou de ideia em 31/12 e o robô publica |
+| 2027-01-01 | sexta | 14h00 | fechado-sabado-vinho | aprovada | na fila do robô; cores trocadas a pedido do Paulo |
 | 2027-01-02 | sábado | - | - | fechado | |
 | 2027-01-04 | segunda | 10h00 | pia | ideia | volta do feriado |
 | 2027-01-04 | segunda | 11h00 | ideia-2-prato (feed) | aprovada | na fila; só com pernil, farofa, couve e torresmo no buffet |
