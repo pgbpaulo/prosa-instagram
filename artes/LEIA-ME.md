@@ -4,8 +4,14 @@
 - `pendentes/`: o desenho foi aprovado, mas falta confirmar algo antes de postar.
 - `codigo/`: como cada arte foi feita. Serve de referência; as fotos originais ficam no Drive, então nem todo script roda daqui.
 
+## Fora de uso: não propor nem postar
+O Paulo não quer "por quilo" escrito em nenhuma publicação (30/12/2026). Nestas a frase é a ideia da arte, então esperam frase nova aprovada:
+- `ideia-1-etiqueta`, `propaganda-buffet-feed`, `propaganda-buffet-story` e `pensador`, em `prontas/`; `dupla*`, em `pendentes/`.
+
+As outras já foram corrigidas no rodapé, com `codigo/sem-quilo.py` ou pelo código de cada uma.
+
 ## O que falta nas pendentes
-- `dupla*`: só num dia em que o buffet tenha picanha **e** tilápia.
+- `dupla*`: fora de uso (ver acima). Quando voltar, só num dia em que o buffet tenha picanha **e** tilápia.
 - `setas-fresco*`: falta o Paulo confirmar os nomes dos pratos.
 - `coca-almoco` ("Prato, garfo, faca / e isso aqui."): o Paulo mandou guardar, talvez use. Não propor na rotina nem postar sem ele pedir.
   Só em dia com Coca de vidro gelada; não usar em anúncio pago. Montagem de duas fotos de Andrey Ilkevich, Unsplash (T4C52dBWe7A e qyRPTxFzEq8).
@@ -27,7 +33,8 @@
 - `corgi`: segunda a sexta, às 14h em ponto (sábado fecha às 14h). Foto de Alvan Nee, Unsplash.
 - `grito` ("14h29"): só segunda a sexta, perto das 13h30. No sábado fecha às 14h e a arte não serve.
   Gravura de Edvard Munch, imagem do Art Institute of Chicago no Unsplash.
-- `monalisa`: 12h. Foto de The Free Birds, Unsplash. `pensador`: 10h. Foto de Valentin Kremer, Unsplash.
+- `monalisa`: 12h. Foto de The Free Birds, Unsplash. `pensador`: fora de uso. Foto de Valentin Kremer, Unsplash.
 - `pia`: segunda. `geladeira`: fim do mês. `gato`: sexta ou sábado.
 - `*-leve` é a mesma arte com o grafismo solto. Use uma das duas, nunca as duas.
+- `pouquinho`: aprovada e sem data. O Paulo não quis para 31/12.
 - `ideia-1`, `ideia-2` e `propaganda-buffet-feed` têm 1080x1350: vão para o feed ou WhatsApp, não para story.

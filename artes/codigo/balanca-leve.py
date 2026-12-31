@@ -46,5 +46,5 @@ for i,ch in enumerate('1387'):
     dig(ch,x,yy,62,108,14,CREME); x+=62+18
     if i==0: forma(a,lambda d,z,x=x:d.rounded_rectangle(((x-8)*z,(yy+94)*z,(x+8)*z,(yy+112)*z),4*z,fill=255),CREME); x+=20
 texto(a,'kg',yy+52,80,MEL,x=x+8,alt=56)
-texto(a,'Almoço por quilo, a partir das 11h',1712,560,MEL,x=60); logo(a,1665,280,x=740)
+texto(a,'Almoço a partir das 11h',1712,560,MEL,x=60,alt=35); logo(a,1665,280,x=740)
 salvar(a,'pouquinho-leve-story.jpg')

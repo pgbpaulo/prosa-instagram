@@ -130,7 +130,6 @@ def _etiqueta(produto, campos, rodape, w=800, h=690):
         d.rectangle((44 * n, y * n, (w - 44) * n, (y + esp) * n), fill=ESCURO)
 
     tx("Prosa Mineira", 44, 44, 400, 34, VINHO)
-    tx("Por quilo", w - 184, 44, 140, 34, VINHO)
     traco(100, 5)
     tx("Produto", 44, 132, 200, 24, VINHO)
     tx(produto, 44, 176, w - 88, 146)

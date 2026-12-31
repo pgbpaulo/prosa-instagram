@@ -20,5 +20,5 @@ for i,s in enumerate(L_):
     y+=passo+(24 if ok or (i+1<len(L_) and L_[i+1]=='Fazer almoço') else 0)
 print(y)
 z=texto(a,'Esse já tá pronto.',y+84,960,VINHO,x=60); print(z)
-texto(a,'Almoço por quilo, a partir das 11h',z+66,560,ESCURO,x=60); logo(a,z+36,300,VINHO,x=720)
+texto(a,'Almoço a partir das 11h',z+66,560,ESCURO,x=60,alt=35); logo(a,z+36,300,VINHO,x=720)
 salvar(a,'lista-story.jpg')

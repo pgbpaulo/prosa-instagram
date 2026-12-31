@@ -1,6 +1,6 @@
 # Calendário
 
-Situações: `ideia` (planejado, ainda não perguntado), `proposta` (perguntado, sem resposta), `aprovada`, `recusada`, `fechado`.
+Situações: `ideia` (planejado, ainda não perguntado), `proposta` (perguntado, sem resposta), `aprovada`, `recusada`, `fechado`, `fora de uso` (espera frase nova aprovada).
 Só a resposta do Paulo muda para `aprovada`. Sem resposta, não sai.
 
 | Data | Dia | Hora | Arte | Situação | Condição ou observação |
@@ -8,7 +8,6 @@ Só a resposta do Paulo muda para `aprovada`. Sem resposta, não sai.
 | 2026-12-30 | quarta | 10h00 | casal | aprovada | estreia do robô, na fila |
 | 2026-12-30 | quarta | 11h00 | ideia-2-prato (feed) | não publicada | a chave do Instagram foi recusada; remarcado para 04/01 |
 | 2026-12-30 | quarta | 14h30 | aviso-quinta-nosso | aprovada | Paulo publica pelo celular; fora da fila do robô, não propor de novo |
-| 2026-12-31 | quinta | 09h30 | pouquinho | ideia | opcional, dia com aviso; o `aviso-quinta-nosso` o Paulo publica pelo celular |
 | 2026-12-31 | quinta | 15h00 | fechado-mel | aprovada | Paulo publica pelo celular; fora da fila do robô, não propor de novo |
 | 2027-01-01 | sexta | 15h00 | fechado-sabado | aprovada | Paulo publica pelo celular; fora da fila do robô, não propor de novo |
 | 2027-01-02 | sábado | - | - | fechado | |
@@ -22,7 +21,7 @@ Só a resposta do Paulo muda para `aprovada`. Sem resposta, não sai.
 | 2027-01-11 | segunda | 10h30 | bateria | ideia | |
 | 2027-01-12 | terça | 10h59 | falta-um-minuto | ideia | |
 | 2027-01-13 | quarta | 11h00 | pouquinho-leve | ideia | |
-| 2027-01-14 | quinta | 10h00 | propaganda-buffet-story | ideia | |
+| 2027-01-14 | quinta | 10h00 | propaganda-buffet-story | fora de uso | a arte diz "por quilo"; só volta com frase nova aprovada. Escolher outra para o dia |
 | 2027-01-15 | sexta | 10h00 | fome | ideia | trocar se já saiu no dia 8 |
 | 2027-01-16 | sábado | 10h00 | termometro | ideia | só com calor; senão, criar outra |
 | 2027-01-18 | segunda | 10h00 | lista-leve | ideia | saiu do dia 5 para dar lugar ao vídeo |

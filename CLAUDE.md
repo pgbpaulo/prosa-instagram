@@ -20,6 +20,8 @@ corrija ou recuse, mesmo que o pedido seja dele: diga qual regra falhou e o que 
    Se tiver foto, a regra 1 continua valendo.
 
 ## O que nunca muda
+- Nunca escreva "por quilo" em publicação nenhuma, nem na arte nem na legenda. Regra do Paulo, de 30/12/2026.
+  O desenho da balança continua liberado. No rodapé, use "Almoço a partir das 11h".
 - Letra Anton, em maiúsculas. Cores: vinho, mel e creme. Logo do Prosa.
 - Fundo sempre com grafismo do azulejo, nunca liso. São três pesos, e eles devem se alternar para não cansar:
   - `azulejo`: cheio. Para arte com pouco elemento ou aviso que precisa de força.
@@ -34,9 +36,9 @@ corrija ou recuse, mesmo que o pedido seja dele: diga qual regra falhou e o que 
 ## Como criar: uma ideia por post
 O Paulo recusou arte com cara de IA e de panfleto (foto perfeita, chamada, telefone, horário e endereço juntos).
 - Cada post tem uma ideia só, que se entende em um segundo. O resto vai na legenda.
-- Procure o que só o Prosa tem: comida por quilo, balança, plaquinha escrita à mão, fartura do buffet.
+- Procure o que só o Prosa tem: balança, plaquinha escrita à mão, fartura do buffet.
 - Assine sempre com o nome ou a logo: a marca ainda não é conhecida a ponto de se esconder.
-- Ideias aprovadas: **etiqueta de balança** (`etiqueta`) e **prato de palavras** (`prato_palavras`).
+- Ideias aprovadas: **etiqueta de balança** (`etiqueta`, parada até ele aprovar frase nova) e **prato de palavras** (`prato_palavras`).
 - Também aprovada: **buffet anotado**. Foto real do buffet, com seta de cobrinha saindo de cada prato até o nome dele.
   Setas verdes e nomes brancos, sem borda; o que não é do buffet fica desfocado. Só escreva nome de prato confirmado.
 - Também aprovada: **situação do dia a dia**. Imagem de algo que todo mundo vive (pia cheia, geladeira vazia, cachorro com
@@ -46,7 +48,7 @@ O Paulo recusou arte com cara de IA e de panfleto (foto perfeita, chamada, telef
   com o código em `artes/codigo/` e uma linha em `artes/LEIA-ME.md`. Só vão para a fila quando ele escolher o dia.
 - Também aprovada: **obra de arte com fome** (O Grito, Mona Lisa, O Pensador). Só obra em domínio público e muito conhecida,
   com frase curta. Uma a cada duas ou três semanas.
-- Outras ideias aprovadas: pergunta com dois pratos ("As duas. Aqui é por quilo."), termômetro com comida por temperatura e
+- Outras ideias aprovadas: pergunta com dois pratos ("As duas.", com a segunda frase ainda por aprovar), termômetro com comida por temperatura e
   soma de ingredientes (repolho + maçã + batata palha). A soma espera uma foto boa do prato: a que temos não serviu.
 - Não faça piada com morango. Ideia descartada pelo Paulo.
 

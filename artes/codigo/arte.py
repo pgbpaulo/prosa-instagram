@@ -21,7 +21,7 @@ b=texto(a,'E eu ainda não almocei.',y+950+58,960,MEL,x=60); texto(a,'Segunda a 
 # mona lisa
 a=azulejo_solto(W,H,'mel',[(40,120,1060,410),(0,430,1080,1220),(40,1290,1060,1790)],semente=30,quantos=26,destaque=VINHO)
 b=texto(a,'Esse sorriso',150,960,VINHO,x=60); y=b+60; hh=740; a.paste(corte(ab('free-birds'),.578,.33,.54,W,810).crop((0,0,W,hh)),(0,y)); fio(a,y); fio(a,y+hh)
-b=texto(a,'já almoçou.',y+hh+70,960,VINHO,x=60); z=texto(a,'Almoço por quilo,',b+72,560,ESCURO,x=60,alt=48); texto(a,'a partir das 11h',z+26,560,VINHO,x=60,alt=48); logo(a,b+52,300,VINHO,x=720); print(z); salvar(a,'monalisa-story.jpg')
+b=texto(a,'já almoçou.',y+hh+70,960,VINHO,x=60); z=texto(a,'Almoço',b+72,560,ESCURO,x=60,alt=48); texto(a,'a partir das 11h',z+26,560,VINHO,x=60,alt=48); logo(a,b+52,300,VINHO,x=720); print(z); salvar(a,'monalisa-story.jpg')
 s=Image.new('RGB',(3*560,960),(40,40,40))
 for i,n in enumerate(('pensador','grito','monalisa')): s.paste(Image.open(n+'-story.jpg').resize((540,960),Image.LANCZOS),(i*560,0))
 s.save('/tmp/s.png')

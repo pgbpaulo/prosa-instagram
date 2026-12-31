@@ -58,6 +58,6 @@ for k in range(5):
 el(x+6,y-58,20,15,VIVO); el(x-14,y-50,16,12,VIVO)
 F(lambda d,s:d.pieslice(((x-80)*s,(y-62)*s,(x+80)*s,(y+62)*s),0,180,fill=255),CREME); rr(x-86,y-8,x+86,y+7,7,CREME)
 panela(a,950,ys[15]-96,170,MEL)
-z=texto(a,'Almoço por quilo,',1665,560,CREME,x=60,alt=48); texto(a,'a partir das 11h',z+24,560,MEL,x=60,alt=48)
+z=texto(a,'Almoço',1665,560,CREME,x=60,alt=48); texto(a,'a partir das 11h',z+24,560,MEL,x=60,alt=48)
 logo(a,1640,310,CREME,x=710)
 salvar(a,'termometro-story.jpg')

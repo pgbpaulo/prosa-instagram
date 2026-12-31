@@ -48,6 +48,6 @@ E_=[ # nome, x, y, saida (no prato), curva, ponta (no nome)
 for n,x,y,p,c,q in E_:
     m=lambda t:(t[0],t[1]+PY)
     cobra(m(p),m(c),m(q)); nome(n,x,y+PY)
-z=texto(a,'Salada por quilo,',1640,560,CREME,x=60,alt=52)
+z=texto(a,'Salada',1640,560,CREME,x=60,alt=52)
 texto(a,'a partir das 11h',z+26,560,LIMAO,x=60,alt=52); logo(a,1618,320,CREME,x=700)
 salvar(a,'setas-fresco-cheio-story.jpg')
