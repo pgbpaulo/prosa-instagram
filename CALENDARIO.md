@@ -8,6 +8,7 @@ Só a resposta do Paulo muda para `aprovada`. Sem resposta, não sai.
 | 2026-12-30 | quarta | 10h00 | casal | aprovada | estreia do robô, na fila |
 | 2026-12-30 | quarta | 11h00 | ideia-2-prato (feed) | não publicada | a chave do Instagram foi recusada; remarcado para 04/01 |
 | 2026-12-30 | quarta | 14h30 | aviso-quinta-nosso | aprovada | Paulo publica pelo celular; fora da fila do robô, não propor de novo |
+| 2026-12-31 | quinta | 09h30 | lista-ultimo-dia | aprovada | na fila do robô; feita a pedido do Paulo, só serve para este dia |
 | 2026-12-31 | quinta | 10h30 | fome | cancelada | o Paulo cancelou para não poluir o story no dia do aviso de fechamento. Arte aprovada e pronta, sem data |
 | 2026-12-31 | quinta | 14h00 | fechado-mel | aprovada | na fila do robô; o Paulo mudou de ideia em 31/12 e o robô publica |
 | 2027-01-01 | sexta | 14h00 | fechado-sabado-vinho | aprovada | na fila do robô; cores trocadas a pedido do Paulo |
