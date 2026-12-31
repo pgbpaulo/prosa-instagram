@@ -13,7 +13,7 @@ Só a resposta do Paulo muda para `aprovada`. Sem resposta, não sai.
 | 2026-12-31 | quinta | 14h00 | fechado-mel | aprovada | na fila do robô; o Paulo mudou de ideia em 31/12 e o robô publica |
 | 2027-01-01 | sexta | 14h00 | fechado-sabado-vinho | aprovada | na fila do robô; cores trocadas a pedido do Paulo |
 | 2027-01-02 | sábado | - | - | fechado | |
-| 2027-01-04 | segunda | 10h00 | pia | ideia | volta do feriado |
+| 2027-01-04 | segunda | 09h30 | vídeo "Acabou o feriado" (Reels) | aprovada | o Paulo posta pelo celular; o robô não publica vídeo, não pôr na fila. Voz do ElevenLabs gerada em plano pago |
 | 2027-01-04 | segunda | 11h00 | ideia-2-prato (feed) | aprovada | na fila; só com pernil, farofa, couve e torresmo no buffet |
 | 2027-01-05 | terça | 10h30 | vídeo do buffet de saladas (Reels) | aprovada | o Paulo posta pelo celular; o robô não publica vídeo, não pôr na fila. Voz do ElevenLabs: só postar se gerada em plano pago |
 | 2027-01-06 | quarta | 13h30 | grito | ideia | só de segunda a sexta |
@@ -27,3 +27,4 @@ Só a resposta do Paulo muda para `aprovada`. Sem resposta, não sai.
 | 2027-01-15 | sexta | 10h00 | a definir | ideia | sem arte; escolher |
 | 2027-01-16 | sábado | 10h00 | termometro | ideia | só com calor; senão, criar outra |
 | 2027-01-18 | segunda | 10h00 | lista-leve | ideia | saiu do dia 5 para dar lugar ao vídeo |
+| sem data | segunda | - | pia | ideia | saiu de 04/01, que já tem o vídeo e o prato; escolher outra segunda |
