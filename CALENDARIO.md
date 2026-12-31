@@ -8,7 +8,7 @@ Só a resposta do Paulo muda para `aprovada`. Sem resposta, não sai.
 | 2026-12-30 | quarta | 10h00 | casal | aprovada | estreia do robô, na fila |
 | 2026-12-30 | quarta | 11h00 | ideia-2-prato (feed) | não publicada | a chave do Instagram foi recusada; remarcado para 04/01 |
 | 2026-12-30 | quarta | 14h30 | aviso-quinta-nosso | aprovada | Paulo publica pelo celular; fora da fila do robô, não propor de novo |
-| 2026-12-31 | quinta | 10h30 | fome | proposta | rodapé com "no Prosa Mineira", pedido do Paulo; falta o ok dele na arte |
+| 2026-12-31 | quinta | 10h30 | fome | aprovada | na fila; rodapé com "no Prosa Mineira", pedido do Paulo |
 | 2026-12-31 | quinta | 15h00 | fechado-mel | aprovada | Paulo publica pelo celular; fora da fila do robô, não propor de novo |
 | 2027-01-01 | sexta | 15h00 | fechado-sabado | aprovada | Paulo publica pelo celular; fora da fila do robô, não propor de novo |
 | 2027-01-02 | sábado | - | - | fechado | |
