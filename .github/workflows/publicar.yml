@@ -5,9 +5,9 @@ on:
   workflow_dispatch:
     inputs:
       modo:
-        description: conferir e conferir_nova não publicam nada
+        description: só publicar publica; os outros apenas testam
         type: choice
-        options: [conferir, conferir_nova, publicar]
+        options: [conferir, conferir_nova, testar_video, publicar]
         default: conferir
   schedule:
     - cron: "7,22,37,52 11-22 * * 1-6"   # 8h às 19h de Brasília, segunda a sábado

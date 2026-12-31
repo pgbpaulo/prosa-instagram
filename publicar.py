@@ -4,6 +4,8 @@ python publicar.py conferir   -> valida a fila e, se houver chave, a conta. Não
 python publicar.py conferir_nova -> testa a chave IG_TOKEN_NOVO, sem publicar nem gravar nada.
 python publicar.py publicar   -> publica o que está aprovado e na hora. Testa a chave na primeira
                              rodada do dia e na hora que antecede cada post (chave.json).
+python publicar.py testar_video -> envia à Meta os vídeos da fila que ainda não saíram, espera ficarem
+                             prontos e para aí. Não publica nem grava nada.
 
 Antes de publicar, o post é marcado como "publicando" e isso é gravado no GitHub. Se algo
 cair no meio, ele NÃO é repetido sozinho: melhor um post a menos do que um post duplicado.
@@ -68,24 +70,57 @@ def ler_fila():
     return [(p, json.loads(p.read_text("utf-8"))) for p in sorted(FILA.glob("*.json"))]
 
 
+def midia(post):
+    return post["video"] if "video" in post else post.get("imagem", "")
+
+
+def video_na_ordem(arquivo):
+    """MP4 em que o índice vem antes do conteúdo, como a Meta pede."""
+    with open(arquivo, "rb") as f:
+        inicio, vistos = 0, []
+        while len(cabeca := f.read(8)) == 8:
+            tamanho, tipo = int.from_bytes(cabeca[:4], "big"), cabeca[4:]
+            if not vistos and tipo != b"ftyp":
+                return False
+            vistos.append(tipo)
+            if tipo in (b"moov", b"mdat"):
+                return tipo == b"moov"
+            if tamanho < 8:
+                return False
+            inicio += tamanho
+            f.seek(inicio)
+    return False
+
+
 def problemas(post):
     e = []
     if post.get("situacao") not in SITUACOES:
         e.append(f"situação inválida: {post.get('situacao')}")
-    if post.get("tipo") not in ("story", "feed"):
-        e.append("tipo precisa ser story ou feed")
+    if post.get("tipo") not in ("story", "feed", "reels"):
+        e.append("tipo precisa ser story, feed ou reels")
     try:
         if datetime.fromisoformat(post["quando"]).tzinfo is None:
             e.append("quando precisa ter fuso, ex.: 2027-01-04T10:00:00-03:00")
     except (KeyError, TypeError, ValueError):
         e.append("quando inválido")
-    img = (RAIZ / str(post.get("imagem", ""))).resolve()
-    if RAIZ.resolve() / "artes" not in img.parents or not img.is_file():
-        e.append("imagem precisa existir dentro de artes/")
-    elif img.read_bytes()[:3] != b"\xff\xd8\xff":
+    nome = "vídeo" if "video" in post else "imagem"
+    arq = (RAIZ / str(midia(post))).resolve()
+    if RAIZ.resolve() / "artes" not in arq.parents or not arq.is_file():
+        e.append(f"{nome} precisa existir dentro de artes/")
+    elif nome == "imagem" and arq.read_bytes()[:3] != b"\xff\xd8\xff":
         e.append("imagem precisa ser JPEG")
+    elif nome == "vídeo" and not video_na_ordem(arq):
+        e.append("vídeo precisa ser MP4 com o índice (moov) no começo; refaça com ffmpeg -movflags +faststart")
+    if "video" in post and "imagem" in post:
+        e.append("use imagem ou video, não os dois")
+    if (post.get("tipo") == "reels") != ("video" in post) and post.get("tipo") != "story":
+        e.append("reels precisa de video; feed precisa de imagem")
     if post.get("tipo") == "story" and post.get("legenda"):
         e.append("story não leva legenda")
+    if len(str(post.get("legenda", ""))) > 2200:
+        e.append("legenda passa de 2200 letras")
+    if "capa_em" in post and (post.get("tipo") != "reels" or type(post["capa_em"]) is not int or post["capa_em"] < 0):
+        e.append("capa_em é só para reels, em milésimos de segundo")
     return e
 
 
@@ -184,24 +219,75 @@ def conferir_nova():
     return 0
 
 
-def enviar(post, chave, ig, url, pausa=60):
-    dados = {"image_url": url}
+def criar(post, chave, ig, url):
+    """Entrega a imagem ou o vídeo à Meta. Ainda não publica: vence sozinho em 24 horas."""
+    dados = {"video_url" if "video" in post else "image_url": url}
     if post["tipo"] == "story":
         dados["media_type"] = "STORIES"
     elif post.get("legenda"):
         dados["caption"] = post["legenda"]
+    if post["tipo"] == "reels":
+        dados |= {"media_type": "REELS", "share_to_feed": "true"}
+        if "capa_em" in post:
+            dados["thumb_offset"] = str(post["capa_em"])
     if post.get("ia"):
         dados["is_ai_generated"] = "true"
-    caixa = api("POST", f"{ig}/media", chave, **dados)["id"]
-    for tentativa in range(6):
-        estado = api("GET", caixa, chave, fields="status_code").get("status_code")
+    return api("POST", f"{ig}/media", chave, **dados)["id"]
+
+
+def esperar(post, chave, caixa, pausa=60):
+    """Espera a Meta processar, olhando uma vez por minuto. Falha se ela recusar ou demorar demais."""
+    nome, minutos = ("o vídeo", 10) if "video" in post else ("a imagem", 5)
+    for tentativa in range(minutos + 1):
+        try:
+            r = api("GET", caixa, chave, fields="status_code,status")
+        except (Falha, OSError) as e:
+            # Só olhar o andamento não publica nada: se a Meta piscar, olha de novo no próximo minuto.
+            if not motivo_da_falha(e).startswith("falha de conexão"):
+                raise
+            r = {}
+        estado = r.get("status_code")
         if estado == "FINISHED":
-            return api("POST", f"{ig}/media_publish", chave, creation_id=caixa)["id"]
+            return
         if estado in ("ERROR", "EXPIRED"):
-            raise Falha(f"o Instagram recusou a imagem ({estado})")
-        if tentativa < 5:
+            detalhe = f": {str(r['status'])[:200]}" if "video" in post and r.get("status") else ""
+            raise Falha(f"o Instagram recusou {nome} ({estado}{detalhe})")
+        if tentativa < minutos:
             time.sleep(pausa)
-    raise Falha("o Instagram não terminou de processar a imagem em 5 minutos")
+    raise Falha(f"o Instagram não terminou de processar {nome} em {minutos} minutos")
+
+
+def enviar(post, chave, ig, url, pausa=60):
+    caixa = criar(post, chave, ig, url)
+    esperar(post, chave, caixa, pausa)
+    return api("POST", f"{ig}/media_publish", chave, creation_id=caixa)["id"]
+
+
+def testar_video():
+    """Leva cada vídeo da fila até ficar pronto na Meta e para. Não publica, não grava e não mexe na fila."""
+    chave = os.environ.get("IG_TOKEN", "")
+    if not chave:
+        print("Ainda sem chave do Instagram.")
+        return 1
+    posts = [(p, post) for p, post in ler_fila() if "video" in post and post.get("situacao") in ("rascunho", "aprovado")]
+    if not posts:
+        print("Nenhum vídeo por publicar na fila.")
+        return 1
+    ig, ruim = conta(chave), False
+    for p, post in posts:
+        erros = problemas(post)
+        if erros:
+            ruim = True
+            print(f"{p.name}: {'; '.join(erros)}")
+            continue
+        inicio = time.monotonic()
+        try:
+            esperar(post, chave, criar(post, chave, ig, endereco(midia(post))))
+            print(f"{p.name}: pronto na Meta em {time.monotonic() - inicio:.0f} s. NÃO publicado.")
+        except (Falha, OSError) as e:
+            ruim = True
+            print(f"{p.name}: não passou. {e}")
+    return 1 if ruim else 0
 
 
 def motivo_da_falha(erro):
@@ -271,6 +357,8 @@ def main(modo, agora=None):
     agora = agora or datetime.now(timezone.utc)
     if modo == "conferir_nova":
         return conferir_nova()
+    if modo == "testar_video":
+        return testar_video()
     if modo != "publicar":
         return rodar(modo, agora)
     # O teste vem sempre depois da fila, para não atrapalhar um post. Se o git falhar no meio da fila,
@@ -318,7 +406,7 @@ def rodar(modo, agora):
             post["situacao"] = "publicando"
             gravar(p, post, f"Publicando: {p.stem}")
             try:
-                post["id_instagram"] = enviar(post, chave, ig, endereco(post["imagem"]))
+                post["id_instagram"] = enviar(post, chave, ig, endereco(midia(post)))
                 post["situacao"] = "publicado"
             except Falha as e:
                 post["situacao"], post["erro"] = "erro", str(e)
@@ -329,7 +417,7 @@ def rodar(modo, agora):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 2 or sys.argv[1] not in ("conferir", "conferir_nova", "publicar"):
+    if len(sys.argv) != 2 or sys.argv[1] not in ("conferir", "conferir_nova", "testar_video", "publicar"):
         sys.exit(__doc__)
     try:
         sys.exit(main(sys.argv[1]))

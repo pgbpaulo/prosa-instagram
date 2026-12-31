@@ -119,6 +119,135 @@ class Testes(unittest.TestCase):
         self.assertEqual(self.enviados(), [])
 
 
+    # Vídeo: Reels e Stories
+
+    def video(self, ordem=(b"ftyp", b"moov", b"mdat"), **k):
+        """Põe um vídeo na fila e troca a API por uma que segue `self.estados`, um por consulta."""
+        (self.r / "artes/v.mp4").write_bytes(b"".join((12).to_bytes(4, "big") + t + b"abcd" for t in ordem))
+        d = dict(video="artes/v.mp4", tipo="reels", quando=AGORA.isoformat(), situacao="aprovado") | k
+        (self.r / "fila/x.json").write_text(json.dumps(d))
+
+    def meta(self, *estados):
+        """Cada estado é um status_code ou uma falha; o último se repete."""
+        fila = list(estados)
+
+        def api(metodo, caminho, chave, **d):
+            if caminho != "c":
+                return self.api(metodo, caminho, chave, **d)
+            self.chamadas.append((metodo, caminho, d))
+            v = fila.pop(0) if len(fila) > 1 else fila[0]
+            if isinstance(v, Exception):
+                raise v
+            return {"status_code": v, "status": "Error: 2207026"} if v == "ERROR" else {"status_code": v}
+        pilha = contextlib.ExitStack()
+        pilha.enter_context(mock.patch.object(p, "api", api))
+        self.dormiu = pilha.enter_context(mock.patch.object(p.time, "sleep"))
+        return pilha
+
+    def caminhos(self):
+        return [c[1] for c in self.enviados()]
+
+    def test_reels_publica_uma_vez_depois_de_pronto(self):
+        self.video(legenda="oi", capa_em=1500, ia=True)
+        with self.meta("IN_PROGRESS", "IN_PROGRESS", "FINISHED"):
+            self.assertEqual(p.main("publicar", AGORA), 0)
+            p.main("publicar", AGORA + timedelta(minutes=15))
+        self.assertEqual(self.enviados()[0][2], {
+            "video_url": "https://raw.githubusercontent.com/a/b/abc/artes/v.mp4", "caption": "oi", "media_type": "REELS",
+            "share_to_feed": "true", "thumb_offset": "1500", "is_ai_generated": "true"})
+        self.assertEqual((self.caminhos(), self.dormiu.call_count), (["1/media", "1/media_publish"], 2))
+        self.assertEqual((self.ler()["situacao"], self.ler()["id_instagram"]), ("publicado", "m"))
+
+    def test_story_de_video(self):
+        self.video(tipo="story")
+        with self.meta("FINISHED"):
+            self.assertEqual(p.main("publicar", AGORA), 0)
+        self.assertEqual(self.enviados()[0][2], {
+            "video_url": "https://raw.githubusercontent.com/a/b/abc/artes/v.mp4", "media_type": "STORIES"})
+        self.assertEqual(self.ler()["situacao"], "publicado")
+
+    def test_video_demorado_nao_publica_nem_repete(self):
+        self.video()
+        with self.meta("IN_PROGRESS"):
+            self.assertEqual(p.main("publicar", AGORA), 1)
+            p.main("publicar", AGORA + timedelta(minutes=15))
+        self.assertEqual((self.caminhos(), self.dormiu.call_count), (["1/media"], 10))
+        self.assertEqual((self.ler()["situacao"], self.ler()["erro"]),
+                         ("erro", "o Instagram não terminou de processar o vídeo em 10 minutos"))
+
+    def test_video_recusado(self):
+        self.video()
+        with self.meta("IN_PROGRESS", "ERROR"):
+            self.assertEqual(p.main("publicar", AGORA), 1)
+        self.assertEqual(self.caminhos(), ["1/media"])
+        self.assertEqual(self.ler()["erro"], "o Instagram recusou o vídeo (ERROR: Error: 2207026)")
+
+    def test_meta_piscou_durante_a_espera(self):
+        self.video()
+        with self.meta(p.Falha("sem conexão com a API: x"), TimeoutError(), p.Falha("API respondeu 503: x"), "FINISHED"):
+            self.assertEqual(p.main("publicar", AGORA), 0)
+        self.assertEqual((self.ler()["situacao"], self.caminhos()), ("publicado", ["1/media", "1/media_publish"]))
+
+    def test_chave_recusada_durante_a_espera_para_na_hora(self):
+        self.video()
+        with self.meta(p.Falha('API respondeu 400: {"error":{"code":190}}')):
+            self.assertEqual(p.main("publicar", AGORA), 1)
+        self.assertEqual((self.ler()["situacao"], self.dormiu.call_count, self.caminhos()), ("erro", 0, ["1/media"]))
+
+    def test_reels_e_story_nao_dependem_um_do_outro(self):
+        for ruim, bom in (("REELS", "s"), ("STORIES", "x")):
+            with self.subTest(ruim):
+                self.video()
+                (self.r / "fila/s.json").write_text(json.dumps(self.ler() | {"tipo": "story"}))
+                foram = []
+
+                def enviar(post, *a, **k):
+                    tipo = "STORIES" if post["tipo"] == "story" else "REELS"
+                    foram.append(tipo)
+                    if tipo == ruim:
+                        raise p.Falha("recusado")
+                    return "m"
+                with mock.patch.object(p, "enviar", enviar):
+                    self.assertEqual(p.main("publicar", AGORA), 1)
+                    p.main("publicar", AGORA + timedelta(minutes=15))
+                self.assertEqual(sorted(foram), ["REELS", "STORIES"])
+                self.assertEqual(json.loads((self.r / f"fila/{bom}.json").read_text())["situacao"], "publicado")
+
+    def test_video_errado_nao_sai(self):
+        casos = [dict(ordem=(b"ftyp", b"mdat", b"moov")), dict(ordem=(b"moov", b"mdat")), dict(ordem=()), dict(tipo="feed"),
+                 dict(imagem="artes/a.jpg"), dict(video="artes/a.jpg"), dict(video="../v.mp4"), dict(tipo="story", legenda="oi"),
+                 dict(tipo="story", capa_em=1), dict(capa_em="1"), dict(legenda="a" * 2201),
+                 dict(quando=(AGORA - timedelta(hours=3)).isoformat()), dict(situacao="rascunho")]
+        with self.meta("FINISHED"):
+            for c in casos:
+                with self.subTest(c):
+                    self.video(**c)
+                    p.main("publicar", AGORA)
+                    self.assertEqual(self.enviados(), [])
+        self.post(tipo="reels")
+        self.assertTrue(p.problemas(self.ler()))
+
+    def test_testar_video_nunca_publica_nem_grava(self):
+        for situacao in ("rascunho", "aprovado"):
+            for estado, codigo in (("FINISHED", 0), ("ERROR", 1), ("IN_PROGRESS", 1)):
+                with self.subTest((situacao, estado)):
+                    self.chamadas.clear()
+                    self.video(situacao=situacao)
+                    antes = self.ler()
+                    # a API de teste cobra a marca "publicando"; aqui ela não pode existir
+                    with self.meta(estado), mock.patch.object(p, "criar", return_value="c") as criar:
+                        self.assertEqual(p.main("testar_video", AGORA), codigo)
+                    self.assertEqual((criar.call_count, self.enviados()), (1, []))
+                    self.assertEqual((self.ler(), self.pushes(), (self.r / "chave.json").exists()), (antes, 0, False))
+
+    def test_testar_video_ignora_o_que_ja_saiu(self):
+        for situacao in ("publicado", "publicando", "erro", "atrasado"):
+            self.video(situacao=situacao)
+            self.assertEqual(p.main("testar_video", AGORA), 1)
+        self.post()
+        self.assertEqual(p.main("testar_video", AGORA), 1)
+        self.assertEqual(self.enviados(), [])
+
     # Teste diário da chave (chave.json)
 
     def chave(self):

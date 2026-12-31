@@ -137,8 +137,12 @@ Um arquivo por post em `fila/`, por exemplo `2027-01-04-segunda.json`:
 
     {"imagem": "artes/2027-01-04.jpg", "tipo": "story", "quando": "2027-01-04T10:00:00-03:00", "situacao": "rascunho"}
 
-- `tipo`: `story` (1080x1920, sem legenda) ou `feed` (1080x1350, aceita `legenda`).
+- `tipo`: `story` (1080x1920, sem legenda), `feed` (1080x1350, aceita `legenda`) ou `reels` (só vídeo, aceita `legenda`).
+- Vídeo: troque `imagem` por `video`, com um MP4 dentro de `artes/videos/`. Serve para `reels` e `story`. `capa_em` (só reels) é o
+  momento da capa, em milésimos de segundo. Para sair nos dois lugares, faça dois arquivos de fila: um não segura o outro.
+- Antes de aprovar um vídeo, rode o workflow em `testar_video`: a Meta recebe e processa o arquivo, e o robô para antes de publicar.
 - `ia`: ponha `true` quando a imagem principal parece foto mas foi gerada por IA (pia, geladeira, cachorro, gato). O Instagram marca como tal.
+  Ponha também em vídeo com narração de voz de IA: a regra da Meta pede o aviso nesse caso.
 - `situacao`: rascunho, aprovado, publicando, publicado, atrasado ou erro.
 - Post parado em `publicando`: veja no Instagram se saiu antes de mexer.
 - Mais de 2 horas atrasado não é publicado.
