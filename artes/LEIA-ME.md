@@ -28,7 +28,7 @@ As outras já foram corrigidas no rodapé, com `codigo/sem-quilo.py` ou pelo có
 - `lista-ultimo-dia` ("Risque o almoço da lista!"): só serve para 31/12/2026.
 - `aviso-quinta-nosso` (abertos na quinta, 31/12, até às 14h), `fechado-mel` ou `fechado-azul` (fechados 01/01 e 02/01, voltam 04/01)
   e `fechado-sabado` (fechados no sábado, 02/01, voltam 04/01; para a sexta, 01/01):
-  servem só para esta virada de ano. O robô publica (pedido do Paulo em 31/12). `fechado-sabado-vinho` troca as cores
+  servem só para esta virada de ano. `fechado-mel-feed` é a mesma arte em 1080x1350, para o feed. O robô publica (pedido do Paulo em 31/12). `fechado-sabado-vinho` troca as cores
   do aviso de sábado para não parecer repetido. Avisos em dias seguidos precisam de cores diferentes.
 - `sexta`: só na sexta, e com picanha no buffet. `falta-um-minuto` e `cachorro`: às 10h59 (não na mesma semana).
 - `calor` e `termometro`: só com previsão de calor. `produtor`: cedo, às 8h (o robô não publica antes de 8h07).

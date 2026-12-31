@@ -11,6 +11,7 @@ Só a resposta do Paulo muda para `aprovada`. Sem resposta, não sai.
 | 2026-12-31 | quinta | 09h30 | lista-ultimo-dia | aprovada | na fila do robô; feita a pedido do Paulo, só serve para este dia |
 | 2026-12-31 | quinta | 10h30 | fome | cancelada | o Paulo cancelou para não poluir o story no dia do aviso de fechamento. Arte aprovada e pronta, sem data |
 | 2026-12-31 | quinta | 14h00 | fechado-mel | aprovada | na fila do robô; o Paulo mudou de ideia em 31/12 e o robô publica |
+| 2026-12-31 | quinta | 14h05 | fechado-mel-feed (feed) | aprovada | na fila do robô; pedido do Paulo |
 | 2027-01-01 | sexta | 14h00 | fechado-sabado-vinho | aprovada | na fila do robô; cores trocadas a pedido do Paulo |
 | 2027-01-02 | sábado | - | - | fechado | |
 | 2027-01-04 | segunda | 10h00 | vídeo "Acabou o feriado" (Reels) | aprovada | pelo robô, em rascunho na fila até o teste passar; sai com o aviso de IA por causa da voz |
