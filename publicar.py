@@ -1,6 +1,7 @@
 """Publica no Instagram os posts aprovados da pasta fila/.
 
 python publicar.py conferir   -> valida a fila e, se houver chave, a conta. Não publica.
+python publicar.py conferir_nova -> testa a chave IG_TOKEN_NOVO, sem publicar nem gravar nada.
 python publicar.py publicar   -> publica o que está aprovado e na hora. Uma vez por dia, testa a chave (chave.json).
 
 Antes de publicar, o post é marcado como "publicando" e isso é gravado no GitHub. Se algo
@@ -33,6 +34,14 @@ SITUACOES = {"rascunho", "aprovado", "publicando", "publicado", "atrasado", "err
 
 class Falha(Exception):
     pass
+
+
+class SemConta(Falha):
+    """Nenhuma consulta achou a conta. Guarda as que falharam e se alguma chegou a responder."""
+
+    def __init__(self, texto, falhas, respondeu):
+        super().__init__(texto)
+        self.falhas, self.respondeu = falhas, respondeu
 
 
 def servidor(chave):
@@ -106,24 +115,71 @@ def endereco(imagem):
 def conta(chave):
     if servidor(chave) == API_INSTAGRAM:
         eu = api("GET", "me", chave, fields="user_id,username")
-        contas = {eu.get("username"): eu.get("user_id")}
-    else:
-        # A chave pode ser da Página do Facebook (o "me" é a Página) ou do login unificado.
+        if eu.get("username") == CONTA and eu.get("user_id"):
+            return eu["user_id"]
+        raise Falha(f"a chave dá acesso a @{eu.get('username')}, e não a @{CONTA}")
+    # Cada tipo de chave acha o Instagram por um caminho: a da Página, no próprio "me"; a de usuário ou de
+    # usuário do sistema, nas Páginas dela; e, se o Instagram foi atribuído direto, na última consulta.
+    ligado = "instagram_business_account{id,username}"
+    consultas = (("me", ligado, lambda r: [r]),
+                 ("me/accounts", f"name,{ligado}", lambda r: r.get("data", [])),
+                 ("me/assigned_instagram_accounts", "id,username",
+                  lambda r: [{"instagram_business_account": c} for c in r.get("data", [])]))
+    respostas, falhas = [], []
+    for caminho, campos, itens in consultas:
         try:
-            pagina = api("GET", "me", chave, fields="instagram_business_account{id,username}")
-            lista = [pagina["instagram_business_account"]] if pagina.get("instagram_business_account") else []
-            if not lista:
-                print("A chave respondeu, mas sem Instagram ligado à Página.")
-        except Falha as e:
-            lista = []
-            print(f"Primeira consulta à Meta falhou: {e}")
-        if not lista:
-            lista = api("GET", "me/assigned_instagram_accounts", chave, fields="id,username").get("data", [])
-        contas = {c.get("username"): c.get("id") for c in lista}
-    if not contas.get(CONTA):
-        nomes = ", ".join(f"@{n}" for n in contas if n) or "nenhuma conta"
-        raise Falha(f"a chave dá acesso a {nomes}, e não a @{CONTA}")
-    return contas[CONTA]
+            achados = itens(api("GET", caminho, chave, fields=campos))
+        except (Falha, OSError) as e:
+            falhas.append(e)
+            respostas.append(f"{caminho}: {e if isinstance(e, Falha) else 'sem conexão com a API'}")
+            continue
+        contas = {c.get("username"): c.get("id") for c in (i.get("instagram_business_account") for i in achados) if c}
+        if contas.get(CONTA):
+            return contas[CONTA]
+        nomes = ", ".join(f"@{n}" for n in contas if n)
+        respostas.append(f"{caminho}: respondeu {len(achados)} item(ns), " + (f"com {nomes}" if nomes else "sem Instagram"))
+    raise SemConta(f"nenhuma consulta achou @{CONTA}\n  " + "\n  ".join(respostas), falhas, len(falhas) < len(consultas))
+
+
+def data(segundos):
+    return datetime.fromtimestamp(segundos, BRASILIA).strftime("%d/%m/%Y") if segundos else "nunca"
+
+
+def conferir_nova():
+    """Testa a chave IG_TOKEN_NOVO só com leitura. Não olha a fila, não publica e não grava nada."""
+    chave = os.environ.get("IG_TOKEN_NOVO", "").strip()
+    if not chave:
+        print("O secret IG_TOKEN_NOVO não existe no GitHub ou está vazio. Nada foi testado.")
+        return 1
+    conta(chave)
+    print(f"Chave nova chega ao @{CONTA}.")
+    if servidor(chave) == API_INSTAGRAM:
+        print("É uma chave do login do Instagram: não dá para ler as permissões e o vencimento por aqui.")
+        return 1
+    try:
+        info = api("GET", "debug_token", chave, input_token=chave).get("data", {})
+        permissoes = info.get("scopes")
+        if "expires_at" in info:
+            print(f"Vence: {data(info['expires_at'])}.")
+        else:
+            print("Vence: a Meta não informou.")
+        if info.get("data_access_expires_at"):
+            print(f"Acesso aos dados vence: {data(info['data_access_expires_at'])}.")
+    except (Falha, OSError) as e:
+        print(f"Vence: não consegui ler ({e if isinstance(e, Falha) else 'sem conexão com a API'}).")
+        permissoes = None
+    if permissoes is None:
+        try:
+            permissoes = [i.get("permission") for i in api("GET", "me/permissions", chave).get("data", [])
+                          if i.get("status") == "granted"]
+        except (Falha, OSError) as e:
+            print(f"Permissões: não consegui ler ({e if isinstance(e, Falha) else 'sem conexão com a API'}).")
+            return 1
+    if "instagram_content_publish" not in permissoes:
+        print("FALTA a permissão instagram_content_publish: com esta chave o robô não publica.")
+        return 1
+    print("Tem a permissão instagram_content_publish. Chave nova aprovada no teste.")
+    return 0
 
 
 def enviar(post, chave, ig, url, pausa=60):
@@ -148,6 +204,10 @@ def enviar(post, chave, ig, url, pausa=60):
 
 def motivo_da_falha(erro):
     """Frase curta e segura para o repositório público: nunca leva a chave nem o texto da Meta."""
+    if isinstance(erro, SemConta):
+        motivos = [motivo_da_falha(f) for f in erro.falhas]
+        conexao = next((m for m in motivos if m.startswith("falha de conexão")), None)
+        return conexao or (f"a chave funciona, mas não chega ao @{CONTA}" if erro.respondeu else motivos[0])
     texto = str(erro)
     http = re.match(r"API respondeu (\d+)", texto)
     if http:
@@ -193,6 +253,8 @@ def testar_chave(agora):
 
 def main(modo, agora=None):
     agora = agora or datetime.now(timezone.utc)
+    if modo == "conferir_nova":
+        return conferir_nova()
     if modo != "publicar":
         return rodar(modo, agora)
     # O teste vem sempre depois da fila, para não atrapalhar um post. Se o git falhar no meio da fila,
@@ -251,7 +313,7 @@ def rodar(modo, agora):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 2 or sys.argv[1] not in ("conferir", "publicar"):
+    if len(sys.argv) != 2 or sys.argv[1] not in ("conferir", "conferir_nova", "publicar"):
         sys.exit(__doc__)
     try:
         sys.exit(main(sys.argv[1]))

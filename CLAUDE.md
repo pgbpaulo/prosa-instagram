@@ -123,6 +123,8 @@ O Paulo não manda lista. Todo dia, na véspera, proponha **um** post para o dia
 - É a chave da Página antiga do Facebook (a que tem a logo), ligada ao @prosamineirabr. Não vence, mas a Meta pode cancelar.
 - Se der erro de acesso, veja se o Paulo ainda administra essa Página e se o Instagram segue ligado a ela.
 - Para testar sem publicar, rode o workflow em `conferir`.
+- Para trocar a chave sem risco, salve a nova no secret `IG_TOKEN_NOVO` e rode o workflow em `conferir_nova`: só lê, não publica
+  nem grava. Diz se ela chega ao @prosamineirabr, se pode publicar e quando vence. Só depois troque o `IG_TOKEN`.
 - Teste diário: a primeira rodada do dia testa a chave, sem publicar, e anota em `chave.json` (`testada_em`, `valida`, `motivo`).
   Válida: não testa de novo no dia. Com problema: testa a cada rodada e só grava quando o resultado muda.
   Motivo "falha de conexão" não quer dizer que a chave caiu. Quem escreve esse arquivo é o robô; não edite à mão.

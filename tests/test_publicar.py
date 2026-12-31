@@ -1,3 +1,5 @@
+import contextlib
+import io
 import json
 import subprocess
 import sys
@@ -203,6 +205,87 @@ class Testes(unittest.TestCase):
         p.main("conferir", AGORA)
         self.assertFalse((self.r / "chave.json").exists())
         self.assertEqual(self.pushes(), 0)
+
+    # Chave de usuário do sistema: "me" dá erro e o Instagram vem pela Página
+
+    def com_respostas(self, **r):
+        """Troca a API: cada caminho responde o que foi dado; o resto falha como na Meta."""
+        def api(metodo, caminho, chave, **d):
+            self.chamadas.append((metodo, caminho, d))
+            v = r.get(caminho.replace("/", "_"), p.Falha('API respondeu 400: {"error":{"code":100}}'))
+            if isinstance(v, Exception):
+                raise v
+            return v
+        return mock.patch.object(p, "api", api)
+
+    SISTEMA = {"data": [{"name": "Outra"}, {"name": "Prosa", "instagram_business_account": {"id": "1", "username": "prosamineirabr"}}]}
+
+    def nova(self, valor="EAAnova", **r):
+        saida = io.StringIO()
+        with mock.patch.dict("os.environ", {"IG_TOKEN_NOVO": valor}), self.com_respostas(**r), contextlib.redirect_stdout(saida):
+            codigo = p.main("conferir_nova", AGORA)
+        # nunca publica, nunca grava, nunca mostra a chave
+        self.assertEqual((self.enviados(), self.gits, (self.r / "chave.json").exists()), ([], [], False))
+        self.assertNotIn("EAAnova", saida.getvalue())
+        return codigo, saida.getvalue()
+
+    def test_usuario_do_sistema_acha_pela_pagina(self):
+        with self.com_respostas(me_accounts=self.SISTEMA):
+            self.assertEqual(p.conta("EAAx"), "1")
+        self.assertEqual([c[1] for c in self.chamadas], ["me", "me/accounts"])
+
+    def test_consulta_que_falha_nao_impede_a_seguinte(self):
+        atribuido = {"data": [{"id": "1", "username": "prosamineirabr"}]}
+        for falha in (p.Falha("x"), TimeoutError()):
+            with self.com_respostas(me=falha, me_accounts=falha, me_assigned_instagram_accounts=atribuido):
+                self.assertEqual(p.conta("EAAx"), "1")
+
+    def test_sem_conta_mostra_cada_resposta(self):
+        with self.com_respostas(me_accounts={"data": [{"name": "Prosa"}]}, me_assigned_instagram_accounts={"data": []}):
+            with self.assertRaises(p.Falha) as e:
+                p.conta("EAAx")
+        for trecho in ("me: API respondeu 400", "me/accounts: respondeu 1 item(ns), sem Instagram", "me/assigned_instagram_accounts: respondeu 0"):
+            self.assertIn(trecho, str(e.exception))
+        self.assertIn("não chega ao", p.motivo_da_falha(e.exception))
+
+    def test_motivo_com_varias_consultas(self):
+        caida, fora = p.Falha('API respondeu 400: {"error":{"code":190}}'), p.Falha("sem conexão com a API: x")
+        for me, resto, esperado in ((caida, caida, "chave recusada pela Meta (código 190)"), (fora, caida, "falha de conexão"),
+                                    (TimeoutError(), caida, "falha de conexão")):
+            with self.com_respostas(me=me, me_accounts=resto, me_assigned_instagram_accounts=resto):
+                with self.assertRaises(p.Falha) as e:
+                    p.conta("EAAx")
+            self.assertTrue(p.motivo_da_falha(e.exception).startswith(esperado))
+
+    def test_nova_sem_secret(self):
+        for vazio in ("", "  \n"):
+            codigo, saida = self.nova(vazio)
+            self.assertEqual(codigo, 1)
+            self.assertIn("IG_TOKEN_NOVO não existe", saida)
+        self.assertEqual(self.chamadas, [])
+
+    def test_nova_aprovada(self):
+        self.post()
+        info = {"data": {"scopes": ["instagram_content_publish"], "expires_at": 0, "data_access_expires_at": 1806375600}}
+        codigo, saida = self.nova("EAAnova\n", me_accounts=self.SISTEMA, debug_token=info)
+        self.assertEqual(codigo, 0)
+        self.assertIn("Vence: nunca.", saida)
+        self.assertIn("Acesso aos dados vence: 30/03/2027.", saida)
+        self.assertEqual(self.ler()["situacao"], "aprovado")
+
+    def test_nova_sem_permissao_de_publicar(self):
+        codigo, saida = self.nova(me_accounts=self.SISTEMA, debug_token={"data": {"scopes": ["instagram_basic"], "expires_at": 1806375600}})
+        self.assertEqual(codigo, 1)
+        self.assertIn("FALTA a permissão", saida)
+        self.assertIn("Vence: 30/03/2027.", saida)
+
+    def test_nova_sem_depurador_usa_permissoes(self):
+        ok = {"data": [{"permission": "instagram_content_publish", "status": "granted"}]}
+        codigo, saida = self.nova(me_accounts=self.SISTEMA, me_permissions=ok)
+        self.assertEqual(codigo, 0)
+        self.assertIn("Vence: não consegui ler", saida)
+        ok["data"][0]["status"] = "declined"
+        self.assertEqual(self.nova(me_accounts=self.SISTEMA, me_permissions=ok)[0], 1)
 
 
 if __name__ == "__main__":
