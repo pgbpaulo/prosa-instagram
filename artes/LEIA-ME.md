@@ -8,6 +8,9 @@
 O Paulo não quer "por quilo" escrito em nenhuma publicação (30/12/2026). Nestas a frase é a ideia da arte, então esperam frase nova aprovada:
 - `ideia-1-etiqueta`, `propaganda-buffet-feed`, `propaganda-buffet-story` e `pensador`, em `prontas/`; `dupla*`, em `pendentes/`.
 
+Rascunhos com frase nova, em `pendentes/`, feitos com `codigo/frase-nova.py`. O Paulo ainda não aprovou nenhum, então também não usar:
+`ideia-1-etiqueta-nova`, `propaganda-buffet-feed-nova`, `propaganda-buffet-story-nova`, `pensador-nova` e `dupla*-nova-story`.
+
 As outras já foram corrigidas no rodapé, com `codigo/sem-quilo.py` ou pelo código de cada uma.
 
 ## O que falta nas pendentes
