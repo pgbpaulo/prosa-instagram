@@ -14,6 +14,7 @@ Rascunhos com frase nova, em `pendentes/`, feitos com `codigo/frase-nova.py`. O 
 As outras já foram corrigidas no rodapé, com `codigo/sem-quilo.py` ou pelo código de cada uma.
 
 ## O que falta nas pendentes
+- `lista-ultimo-dia` ("Risque o almoço da lista!"): só serve para 31/12/2026. Falta o ok do Paulo.
 - `dupla*`: fora de uso (ver acima). Quando voltar, só num dia em que o buffet tenha picanha **e** tilápia.
 - `setas-fresco*`: falta o Paulo confirmar os nomes dos pratos.
 - `coca-almoco` ("Prato, garfo, faca / e isso aqui."): o Paulo mandou guardar, talvez use. Não propor na rotina nem postar sem ele pedir.
