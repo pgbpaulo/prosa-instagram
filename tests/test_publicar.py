@@ -156,6 +156,85 @@ class Testes(unittest.TestCase):
         self.assertEqual((self.chave()["valida"], self.chave()["motivo"], self.pushes()), (True, "", 2))
         self.assertEqual(self.rodar_com(None, AGORA + timedelta(hours=2)), 0)
 
+    # Teste da chave na hora antes de cada post. AGORA é 10h em Brasília.
+
+    def as_(self, hora, minuto=0):
+        return AGORA + timedelta(hours=hora - 10, minutes=minuto)
+
+    def fila(self, *posts):
+        for i, k in enumerate(posts):
+            d = dict(imagem="artes/a.jpg", tipo="story", situacao="aprovado") | k
+            (self.r / f"fila/p{i}.json").write_text(json.dumps(d | {"quando": d["quando"].isoformat()}))
+
+    def rodadas(self, falha, de, ate):
+        """Roda a cada 15 minutos, como o robô, e devolve as horas em que a chave foi testada."""
+        horas, t = [], de
+        while t <= ate:
+            if self.rodar_com(falha, t):
+                horas.append(t.astimezone(p.BRASILIA).strftime("%H:%M"))
+            t += timedelta(minutes=15)
+        return horas
+
+    def test_chave_uma_vez_na_hora_antes_do_post(self):
+        self.fila(dict(quando=self.as_(14)))
+        self.assertEqual(self.rodadas(None, self.as_(8), self.as_(13, 45)), ["08:00", "13:00"])
+        # o resultado se repetiu, mas a hora do novo teste ficou gravada
+        self.assertEqual(self.chave(), {"testada_em": "2027-01-04T13:00:00-03:00", "valida": True, "motivo": ""})
+        self.assertEqual((self.pushes(), self.enviados()), (2, []))
+
+    def test_chave_rodada_atrasada_ainda_testa_antes_do_post(self):
+        self.fila(dict(quando=self.as_(14)))
+        self.rodar_com(None, self.as_(8))
+        self.assertEqual(self.rodar_com(None, self.as_(12, 59)), 0)
+        self.assertEqual(self.rodar_com(None, self.as_(13, 22)), 1)
+        self.assertEqual(self.rodar_com(None, self.as_(13, 37)), 0)
+
+    def test_chave_dois_posts_no_mesmo_dia(self):
+        self.fila(dict(quando=self.as_(11)), dict(quando=self.as_(14)))
+        with mock.patch.object(p, "enviar", return_value="m"):
+            horas = self.rodadas(None, self.as_(8), self.as_(13, 45))
+        # às 11h a chave é usada para publicar, não é teste
+        self.assertEqual(horas, ["08:00", "10:00", "11:00", "13:00"])
+        self.assertEqual(self.chave()["testada_em"], "2027-01-04T13:00:00-03:00")
+
+    def test_chave_dois_posts_na_mesma_hora_um_teste_so(self):
+        self.fila(dict(quando=self.as_(14)), dict(quando=self.as_(14)))
+        self.assertEqual(self.rodadas(None, self.as_(8), self.as_(13, 45)), ["08:00", "13:00"])
+
+    def test_chave_post_cedo_basta_o_teste_do_dia(self):
+        self.fila(dict(quando=self.as_(8, 30)))
+        self.assertEqual(self.rodadas(None, self.as_(8), self.as_(8, 15)), ["08:00"])
+
+    def test_chave_so_post_aprovado_e_certo_pede_teste(self):
+        amanha = self.as_(14) + timedelta(days=1)
+        for k in (dict(situacao="rascunho"), dict(situacao="publicado"), dict(imagem="../fora.jpg"), dict(quando=amanha)):
+            with self.subTest(k):
+                (self.r / "chave.json").unlink(missing_ok=True)
+                self.fila(dict(quando=self.as_(14)) | k)
+                self.assertEqual(self.rodadas(None, self.as_(8), self.as_(13, 45)), ["08:00"])
+
+    def test_chave_ruim_antes_do_post(self):
+        self.fila(dict(quando=self.as_(14)))
+        self.rodar_com(None, self.as_(8))
+        recusa = p.Falha('API respondeu 400: {"error":{"message":"SEGREDO","code":190}}')
+        # tenta a cada rodada, mas o resultado igual não é gravado de novo
+        self.assertEqual(self.rodadas(recusa, self.as_(12, 45), self.as_(13, 45)), ["13:00", "13:15", "13:30", "13:45"])
+        self.assertEqual(self.chave(), {"testada_em": "2027-01-04T13:00:00-03:00", "valida": False,
+                                        "motivo": "chave recusada pela Meta (código 190)"})
+        self.assertEqual(self.pushes(), 2)
+
+    def test_chave_ruim_desde_cedo_anota_a_hora_antes_do_post(self):
+        self.fila(dict(quando=self.as_(14)))
+        self.rodadas(p.Falha("API respondeu 400: x"), self.as_(8), self.as_(13, 45))
+        self.assertEqual((self.chave()["testada_em"], self.pushes()), ("2027-01-04T13:00:00-03:00", 2))
+
+    def test_chave_ruim_no_teste_nao_impede_o_post(self):
+        self.fila(dict(quando=self.as_(14)))
+        self.rodadas(p.Falha("API respondeu 400: x"), self.as_(8), self.as_(13, 45))
+        with mock.patch.object(p, "enviar", return_value="m"):
+            self.rodar_com(None, self.as_(14))
+        self.assertEqual(json.loads((self.r / "fila/p0.json").read_text())["situacao"], "publicado")
+
     def test_chave_falha_de_conexao(self):
         for erro in (p.Falha("sem conexão com a API: x"), TimeoutError("x"), p.Falha("API respondeu 503: fora"),
                      p.Falha('API respondeu 400: {"error":{"code":4}}')):

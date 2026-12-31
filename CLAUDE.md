@@ -127,8 +127,9 @@ O Paulo não manda lista. Todo dia, na véspera, proponha **um** post para o dia
 - Para testar sem publicar, rode o workflow em `conferir`.
 - Para trocar a chave sem risco, salve a nova no secret `IG_TOKEN_NOVO` e rode o workflow em `conferir_nova`: só lê, não publica
   nem grava. Diz se ela chega ao @prosamineirabr, se pode publicar e quando vence. Só depois troque o `IG_TOKEN`.
-- Teste diário: a primeira rodada do dia testa a chave, sem publicar, e anota em `chave.json` (`testada_em`, `valida`, `motivo`).
-  Válida: não testa de novo no dia. Com problema: testa a cada rodada e só grava quando o resultado muda.
+- Teste da chave: a primeira rodada do dia e a primeira da hora que antecede cada post `aprovado` testam a chave, sem publicar, e
+  anotam em `chave.json` (`testada_em`, `valida`, `motivo`). O teste antes do post grava a hora mesmo com resultado igual.
+  Válida: não testa de novo fora disso. Com problema: testa a cada rodada e só grava quando o resultado muda.
   Motivo "falha de conexão" não quer dizer que a chave caiu. Quem escreve esse arquivo é o robô; não edite à mão.
 
 ## Fila

@@ -2,7 +2,8 @@
 
 python publicar.py conferir   -> valida a fila e, se houver chave, a conta. Não publica.
 python publicar.py conferir_nova -> testa a chave IG_TOKEN_NOVO, sem publicar nem gravar nada.
-python publicar.py publicar   -> publica o que está aprovado e na hora. Uma vez por dia, testa a chave (chave.json).
+python publicar.py publicar   -> publica o que está aprovado e na hora. Testa a chave na primeira
+                             rodada do dia e na hora que antecede cada post (chave.json).
 
 Antes de publicar, o post é marcado como "publicando" e isso é gravado no GitHub. Se algo
 cair no meio, ele NÃO é repetido sozinho: melhor um post a menos do que um post duplicado.
@@ -26,6 +27,7 @@ API_UNIFICADO = "https://graph.facebook.com/v26.0"
 API_INSTAGRAM = "https://graph.instagram.com/v25.0"
 CONTA = "prosamineirabr"
 ATRASO_MAXIMO = timedelta(hours=2)
+ANTES_DO_POST = timedelta(hours=1)  # a chave é testada de novo quando falta até isso para um post
 BRASILIA = timezone(timedelta(hours=-3))
 # Códigos em que a Meta está fora do ar ou limitando o uso: não dizem nada sobre a chave.
 META_OCUPADA = {1, 2, 4, 17, 32, 341, 613}
@@ -221,17 +223,30 @@ def motivo_da_falha(erro):
     return "falha de conexão: não consegui falar com a Meta; não indica problema na chave"
 
 
+def post_chegando(agora, testada):
+    """Há post aprovado para a próxima hora, e o último teste da chave foi antes dessa hora começar?"""
+    for _, post in ler_fila():
+        if post.get("situacao") == "aprovado" and not problemas(post):
+            quando = datetime.fromisoformat(post["quando"])
+            if testada < quando - ANTES_DO_POST <= agora < quando:
+                return True
+    return False
+
+
 def testar_chave(agora):
-    """Testa a chave na primeira rodada do dia e anota em chave.json. Não publica e nunca derruba a rodada."""
+    """Testa a chave na primeira rodada do dia e na hora antes de cada post, e anota em chave.json.
+    Não publica e nunca derruba a rodada."""
     try:
         arquivo, hoje = RAIZ / "chave.json", agora.astimezone(BRASILIA)
         try:
             antes = json.loads(arquivo.read_text("utf-8"))
-            if datetime.fromisoformat(antes["testada_em"]).astimezone(BRASILIA).date() != hoje.date():
+            testada = datetime.fromisoformat(antes["testada_em"]).astimezone(BRASILIA)
+            if testada.date() != hoje.date():
                 antes = {}
         except (OSError, ValueError, KeyError, TypeError):
             antes = {}
-        if antes.get("valida") is True:
+        chegando = bool(antes) and post_chegando(hoje, testada)
+        if antes.get("valida") is True and not chegando:
             return
         chave, motivo = os.environ.get("IG_TOKEN", ""), ""
         if not chave:
@@ -243,7 +258,8 @@ def testar_chave(agora):
                 motivo = motivo_da_falha(e)
         agora_ficou = {"valida": not motivo, "motivo": motivo}
         print(f"Teste da chave: {motivo or 'válida'}.")
-        if antes and {k: antes.get(k) for k in agora_ficou} == agora_ficou:
+        # Resultado repetido só é gravado antes de um post: a hora anotada mostra que o teste rodou.
+        if antes and not chegando and {k: antes.get(k) for k in agora_ficou} == agora_ficou:
             return
         gravar(arquivo, {"testada_em": hoje.isoformat(timespec="seconds")} | agora_ficou,
                f"Teste da chave: {'válida' if not motivo else 'com problema'}")
